@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kitchen_control/screens/login_screen.dart';
+import 'package:kitchen_control/screens/signup_screen.dart';
 import 'package:kitchen_control/widgets/spacing/spacingWidget10.dart';
 import 'package:kitchen_control/widgets/spacing/spacingWidget100.dart';
 import 'package:kitchen_control/widgets/spacing/spacingWidget20.dart';
@@ -18,11 +20,20 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Color(0xFF9FE2BF)
       ),
       home: MainScreen(),
+      routes: {
+        LoginScreen.routeName: (_) {
+          return LoginScreen();
+        },
+        SignupScreen.routeName: (_) {
+          return SignupScreen();
+        }
+      },
     );
   }
 }
 
 class MainScreen extends StatelessWidget {
+  static String routeName = "/";
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +66,7 @@ class MainScreen extends StatelessWidget {
                   primary: Color(0xFFCD7F32),
                   onPrimary: Colors.black
                 ),
-                onPressed: () {print("Logged in");},
+                onPressed: () => Navigator.of(context).pushReplacementNamed(LoginScreen.routeName),
                 child: Text("Log in",
                   style: TextStyle(
                     fontSize: 25
@@ -75,7 +86,7 @@ class MainScreen extends StatelessWidget {
                     primary: Color(0xFFCD7F32),
                     onPrimary: Colors.black
                 ),
-                onPressed: () {print("Sign up");},
+                onPressed: () => Navigator.of(context).pushReplacementNamed(SignupScreen.routeName),
                 child: Text("Sign up",
                   style: TextStyle(
                     fontSize: 25
