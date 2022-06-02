@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:kitchen_control/widgets/spacing/spacingWidget10.dart';
+import 'package:kitchen_control/widgets/spacing/spacingWidget100.dart';
+import 'package:kitchen_control/widgets/spacing/spacingWidget20.dart';
+import 'package:kitchen_control/widgets/spacing/spacingWidget50.dart';
 
 void main() {
   runApp(MyApp());
@@ -25,9 +29,7 @@ class MainScreen extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          SizedBox(
-            height: 100,
-          ),
+          spacingWidget100(),
           Center(
             child: Text("Kitchen Control",
               style: TextStyle(
@@ -36,37 +38,49 @@ class MainScreen extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(
-              height: 60,
-              child: Text("Testing"),
-          ),
+          spacingWidget50(),
+          spacingWidget10(),
           Center(
             child: Image.asset('images/kitchen_control_logo.PNG'),
           ),
-          SizedBox(
-            height: 20,
-          ),
+          spacingWidget20(),
           Align(
             alignment: Alignment.centerRight,
             child: ButtonTheme(
               height: 200,
               minWidth: 100,
               child: ElevatedButton(
-                  onPressed: () {print("Logged in");},
-                  child: Text("Log in")),
+                style: ElevatedButton.styleFrom(
+                  minimumSize: Size(200, 60),
+                  primary: Color(0xFFCD7F32),
+                  onPrimary: Colors.black
+                ),
+                onPressed: () {print("Logged in");},
+                child: Text("Log in",
+                  style: TextStyle(
+                    fontSize: 25
+                  ),
+                )),
             )
           ),
-          SizedBox(
-            height: 20,
-          ),
+          spacingWidget20(),
           Align(
             alignment: Alignment.centerRight,
             child: ButtonTheme(
               height: 200,
               minWidth: 100,
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    minimumSize: Size(200, 60),
+                    primary: Color(0xFFCD7F32),
+                    onPrimary: Colors.black
+                ),
                 onPressed: () {print("Sign up");},
-                child: Text("Sign up"),
+                child: Text("Sign up",
+                  style: TextStyle(
+                    fontSize: 25
+                  ),
+                ),
               ),
             ),
           )
