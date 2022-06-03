@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
-          primarySwatch: Colors.blue,
+          primarySwatch: Colors.orange,
           scaffoldBackgroundColor: Color(0xFF9FE2BF)),
       home: MainScreen(),
       routes: {

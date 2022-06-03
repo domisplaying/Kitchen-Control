@@ -14,10 +14,15 @@ class _LayoutScreenState extends State<LayoutScreen> {
   int selectedIndex = 0;
 
   final screens = [HomeScreen(), SearchScreen(), SettingsScreen()];
+  final titles = ["My Kitchen", "Search Recipes", "General Settings"];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text(titles[selectedIndex]),
+      ),
       body: screens[selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         items: [
