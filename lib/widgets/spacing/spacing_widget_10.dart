@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class spacingWidget20 extends StatelessWidget {
+class spacing_widget_10 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 20,
+      height: 10,
     );
   }
 }

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/screens/login_screen.dart';
 import 'package:kitchen_control/screens/signup_screen.dart';
-import 'package:kitchen_control/widgets/spacing/spacingWidget10.dart';
-import 'package:kitchen_control/widgets/spacing/spacingWidget100.dart';
-import 'package:kitchen_control/widgets/spacing/spacingWidget20.dart';
-import 'package:kitchen_control/widgets/spacing/spacingWidget50.dart';
+import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
+import 'package:kitchen_control/widgets/spacing/spacing_widget_100.dart';
+import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
+import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
 
 void main() {
   runApp(MyApp());
@@ -40,7 +40,7 @@ class MainScreen extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          spacingWidget100(),
+          spacing_widget_100(),
           Center(
             child: Text("Kitchen Control",
               style: TextStyle(
@@ -49,12 +49,12 @@ class MainScreen extends StatelessWidget {
               ),
             ),
           ),
-          spacingWidget50(),
-          spacingWidget10(),
+          spacing_widget_50(),
+          spacing_widget_10(),
           Center(
             child: Image.asset('images/kitchen_control_logo.PNG'),
           ),
-          spacingWidget20(),
+          spacing_widget_20(),
           Align(
             alignment: Alignment.centerRight,
             child: ButtonTheme(
@@ -74,7 +74,7 @@ class MainScreen extends StatelessWidget {
                 )),
             )
           ),
-          spacingWidget20(),
+          spacing_widget_20(),
           Align(
             alignment: Alignment.centerRight,
             child: ButtonTheme(
