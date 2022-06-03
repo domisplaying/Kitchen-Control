@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/main.dart';
+import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
@@ -91,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     primary: Color(0XFF9FE2BF),
                     onPrimary: Colors.black
                   ),
-                  onPressed: () => print("Testing"),
+                  onPressed: () => Navigator.of(context).pushReplacementNamed(LayoutScreen.routeName),
                   child: Text("Enter", style: 
                   TextStyle(
                     fontSize: 18

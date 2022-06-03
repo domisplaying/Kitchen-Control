@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/screens/login_screen.dart';
 import 'package:kitchen_control/screens/signup_screen.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
@@ -11,14 +12,12 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
-        primarySwatch: Colors.blue,
-        scaffoldBackgroundColor: Color(0xFF9FE2BF)
-      ),
+          primarySwatch: Colors.blue,
+          scaffoldBackgroundColor: Color(0xFF9FE2BF)),
       home: MainScreen(),
       routes: {
         LoginScreen.routeName: (_) {
@@ -26,7 +25,10 @@ class MyApp extends StatelessWidget {
         },
         SignupScreen.routeName: (_) {
           return SignupScreen();
-        }
+        },
+        LayoutScreen.routeName: (_) {
+          return LayoutScreen();
+        },
       },
     );
   }
@@ -42,11 +44,9 @@ class MainScreen extends StatelessWidget {
         children: [
           spacing_widget_100(),
           Center(
-            child: Text("Kitchen Control",
-              style: TextStyle(
-                  fontSize: 40,
-                  color: Color(0xFFCD7F32)
-              ),
+            child: Text(
+              "Kitchen Control",
+              style: TextStyle(fontSize: 40, color: Color(0xFFCD7F32)),
             ),
           ),
           spacing_widget_50(),
@@ -56,24 +56,22 @@ class MainScreen extends StatelessWidget {
           ),
           spacing_widget_20(),
           Align(
-            alignment: Alignment.centerRight,
-            child: ButtonTheme(
-              height: 200,
-              minWidth: 100,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  minimumSize: Size(200, 60),
-                  primary: Color(0xFFCD7F32),
-                  onPrimary: Colors.black
-                ),
-                onPressed: () => Navigator.of(context).pushReplacementNamed(LoginScreen.routeName),
-                child: Text("Log in",
-                  style: TextStyle(
-                    fontSize: 25
-                  ),
-                )),
-            )
-          ),
+              alignment: Alignment.centerRight,
+              child: ButtonTheme(
+                height: 200,
+                minWidth: 100,
+                child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        minimumSize: Size(200, 60),
+                        primary: Color(0xFFCD7F32),
+                        onPrimary: Colors.black),
+                    onPressed: () => Navigator.of(context)
+                        .pushReplacementNamed(LoginScreen.routeName),
+                    child: Text(
+                      "Log in",
+                      style: TextStyle(fontSize: 25),
+                    )),
+              )),
           spacing_widget_20(),
           Align(
             alignment: Alignment.centerRight,
@@ -84,13 +82,12 @@ class MainScreen extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                     minimumSize: Size(200, 60),
                     primary: Color(0xFFCD7F32),
-                    onPrimary: Colors.black
-                ),
-                onPressed: () => Navigator.of(context).pushReplacementNamed(SignupScreen.routeName),
-                child: Text("Sign up",
-                  style: TextStyle(
-                    fontSize: 25
-                  ),
+                    onPrimary: Colors.black),
+                onPressed: () => Navigator.of(context)
+                    .pushReplacementNamed(SignupScreen.routeName),
+                child: Text(
+                  "Sign up",
+                  style: TextStyle(fontSize: 25),
                 ),
               ),
             ),
