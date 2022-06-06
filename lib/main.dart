@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:kitchen_control/models/categories.dart';
-import 'package:kitchen_control/providers/categories_list.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/screens/login_screen.dart';
 import 'package:kitchen_control/screens/signup_screen.dart';
@@ -8,7 +6,6 @@ import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_100.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
-import 'package:provider/provider.dart';
 
 void main() {
   runApp(MyApp());
@@ -17,29 +14,22 @@ void main() {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider<CategoryList>(
-          create: (ctx) => CategoryList(),
-        ),
-      ],
-      child: MaterialApp(
-        theme: ThemeData(
-            primarySwatch: Colors.orange,
-            scaffoldBackgroundColor: Color(0xFF9FE2BF)),
-        home: MainScreen(),
-        routes: {
-          LoginScreen.routeName: (_) {
-            return LoginScreen();
-          },
-          SignupScreen.routeName: (_) {
-            return SignupScreen();
-          },
-          LayoutScreen.routeName: (_) {
-            return LayoutScreen();
-          },
+    return MaterialApp(
+      theme: ThemeData(
+          primarySwatch: Colors.orange,
+          scaffoldBackgroundColor: Color(0xFF9FE2BF)),
+      home: MainScreen(),
+      routes: {
+        LoginScreen.routeName: (_) {
+          return LoginScreen();
         },
-      ),
+        SignupScreen.routeName: (_) {
+          return SignupScreen();
+        },
+        LayoutScreen.routeName: (_) {
+          return LayoutScreen();
+        },
+      },
     );
   }
 }

@@ -1,16 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kitchen_control/providers/categories_list.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
-import 'package:provider/provider.dart';
-
-import '../models/categories.dart';
 
 class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    CategoryList myCategories = Provider.of<CategoryList>(context);
-    Category latestCategory = myCategories.getLatestCategory();
-
     return Column(
       children: [
         spacing_widget_20(),
@@ -30,13 +23,11 @@ class HomeScreen extends StatelessWidget {
             label: Text("Create Category"))
         ),
         spacing_widget_20(),
-        ListView.builder(
-            itemBuilder: (ctx, i) {
-              Category currentCategory = myCategories.getCategoryList() [i];
-              return Center(
-                child: Text(currentCategory.title),
-              );
-            })
+        ListView(
+          children: [
+            ListTile()
+          ],
+        )
       ],
     );
   }
