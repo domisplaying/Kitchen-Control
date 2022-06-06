@@ -22,7 +22,7 @@ class CategoryList with ChangeNotifier {
     notifyListeners();
   }
 
-  Category getLatestPhoto() {
+  Category getLatestCategory() {
     List<Category> temp = List.from(myCategories);
     temp.sort((a,b) {
       if (a.dateTimeAdded.isBefore(b.dateTimeAdded)) return 1;
