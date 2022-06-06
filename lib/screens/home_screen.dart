@@ -29,6 +29,7 @@ class HomeScreen extends StatelessWidget {
               ),
             label: Text("Create Category"))
         ),
+<<<<<<< HEAD
         spacing_widget_20(),
         ListView.builder(
             itemBuilder: (ctx, i) {
@@ -37,6 +38,8 @@ class HomeScreen extends StatelessWidget {
                 child: Text(currentCategory.title),
               );
             })
+=======
+>>>>>>> parent of a666917 (Categories provider and model class)
       ],
     );
   }
