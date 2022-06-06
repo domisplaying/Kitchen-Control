@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kitchen_control/screens/add_category_screen.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -15,7 +16,7 @@ class HomeScreen extends StatelessWidget {
               primary: Colors.white,
               onPrimary: Color(0XFF898989)
             ),
-            onPressed: () => print("Created category"), 
+            onPressed: () => Navigator.of(context).pushReplacementNamed(AddCategoryScreen.routeName), 
             icon: Icon(
               Icons.add,
               color: Color(0XFF4169E1),

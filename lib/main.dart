@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kitchen_control/screens/add_category_screen.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/screens/login_screen.dart';
 import 'package:kitchen_control/screens/signup_screen.dart';
@@ -29,6 +30,9 @@ class MyApp extends StatelessWidget {
         LayoutScreen.routeName: (_) {
           return LayoutScreen();
         },
+        AddCategoryScreen.routeName: (_) {
+          return AddCategoryScreen();
+        }
       },
     );
   }
