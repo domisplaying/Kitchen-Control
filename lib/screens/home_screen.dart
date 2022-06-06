@@ -22,12 +22,6 @@ class HomeScreen extends StatelessWidget {
               ),
             label: Text("Create Category"))
         ),
-        spacing_widget_20(),
-        ListView(
-          children: [
-            ListTile()
-          ],
-        )
       ],
     );
   }
