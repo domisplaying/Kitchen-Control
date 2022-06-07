@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/screens/add_category_screen.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
@@ -15,25 +16,28 @@ void main() {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(
-          primarySwatch: Colors.orange,
-          scaffoldBackgroundColor: Color(0xFF9FE2BF)),
-      home: MainScreen(),
-      routes: {
-        LoginScreen.routeName: (_) {
-          return LoginScreen();
+    return FutureBuilder(
+      future: Firebase.initializeApp(),
+      builder: (ctx, snapshot) => MaterialApp(
+        theme: ThemeData(
+            primarySwatch: Colors.orange,
+            scaffoldBackgroundColor: Color(0xFF9FE2BF)),
+        home: MainScreen(),
+        routes: {
+          LoginScreen.routeName: (_) {
+            return LoginScreen();
+          },
+          SignupScreen.routeName: (_) {
+            return SignupScreen();
+          },
+          LayoutScreen.routeName: (_) {
+            return LayoutScreen();
+          },
+          AddCategoryScreen.routeName: (_) {
+            return AddCategoryScreen();
+          }
         },
-        SignupScreen.routeName: (_) {
-          return SignupScreen();
-        },
-        LayoutScreen.routeName: (_) {
-          return LayoutScreen();
-        },
-        AddCategoryScreen.routeName: (_) {
-          return AddCategoryScreen();
-        }
-      },
+      ),
     );
   }
 }
