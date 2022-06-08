@@ -11,6 +11,28 @@ class CategoryList extends StatefulWidget {
 class _CategoryListState extends State<CategoryList> {
   FirestoreService fsService = FirestoreService();
 
+  void removeItem(String id) {
+    showDialog<Null>(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text('Confirmation'),
+            content: Text('Are you sure you want to delete?'),
+            actions: [
+              TextButton(onPressed: () {
+                setState(() {
+                  fsService.removeCategory(id);
+                });
+                Navigator.of(context).pop();
+              }, child: Text('Yes')),
+              TextButton(onPressed: () {
+                Navigator.of(context).pop();
+              }, child: Text('No')),
+            ],
+          );
+        });
+  }
+
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<List<Category>>(
@@ -28,7 +50,7 @@ class _CategoryListState extends State<CategoryList> {
                 trailing: IconButton(
                   icon: Icon(Icons.delete),
                   onPressed: () {
-                    print("Delete me");
+                    removeItem(snapshot.data![i].id);
                   },
                 ),
               );
