@@ -82,6 +82,8 @@ class AddCategoryScreen extends StatelessWidget {
                     onPressed: () {
                       screenChange = saveForm();
                       if (screenChange!) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:
+                        Text("Category has been added successfully!"),));
                         Navigator.of(context).pushReplacementNamed(LayoutScreen.routeName);
                       }
                       },

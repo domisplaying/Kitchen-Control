@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/category.dart';
+import 'package:kitchen_control/screens/edit_category_screen.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
 
 class CategoryList extends StatefulWidget {
@@ -53,6 +54,8 @@ class _CategoryListState extends State<CategoryList> {
                     removeItem(snapshot.data![i].id);
                   },
                 ),
+                onTap: () => Navigator.pushNamed(context, EditCategoryScreen.routeName,
+                arguments: snapshot.data![i]),
               );
             },
             separatorBuilder: (ctx, i) {
