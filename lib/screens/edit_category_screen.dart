@@ -91,7 +91,7 @@ class EditCategoryScreen extends StatelessWidget {
                         Navigator.of(context).pushReplacementNamed(LayoutScreen.routeName);
                       }
                     },
-                    child: Text("Add", style:
+                    child: Text("Edit", style:
                     TextStyle(
                         fontSize: 18
                     ),

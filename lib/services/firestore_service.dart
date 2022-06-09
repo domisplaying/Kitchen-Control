@@ -37,20 +37,20 @@ class FirestoreService {
         .map<Item>((doc) => Item.fromMap(doc.data(), doc.id))
         .toList());
   }
-  addItem(category, item) {
+  addItem(item, quantity, category) {
     return FirebaseFirestore.instance
-        .collection("/storage" + category + "/items")
-        .add({"item": item});
+        .collection("items")
+        .add({"item": item, "quantity": quantity, "category": category});
   }
   editItem(category, id, item) {
     return FirebaseFirestore.instance
-        .collection("/storage" + category + "/items")
+        .collection("items")
         .doc(id)
         .set({"item": item});
   }
   removeItem(category, id) {
     return FirebaseFirestore.instance
-        .collection("/storage" + category + "/items")
+        .collection("items")
         .doc(id)
         .delete();
   }
