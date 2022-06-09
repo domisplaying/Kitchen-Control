@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
+import 'package:kitchen_control/widgets/closing/closing_add_category.dart';
 
 import '../widgets/spacing/spacing_widget_10.dart';
 import '../widgets/spacing/spacing_widget_100.dart';
@@ -43,7 +44,7 @@ class AddCategoryScreen extends StatelessWidget {
             child: Column(
               children: [
                 spacing_widget_10(),
-                //closing button
+                ClosingAddCategory(),
                 Center(
                   child: Image.asset("images/painting_logo.PNG"),
                 ),
@@ -67,7 +68,6 @@ class AddCategoryScreen extends StatelessWidget {
                     onSaved: (value) { category = value; },
                   ),
                 ),
-                spacing_widget_50(),
                 spacing_widget_50(),
                 ButtonTheme(
                   height: 200,

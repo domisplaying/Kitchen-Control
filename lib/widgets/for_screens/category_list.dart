@@ -48,11 +48,20 @@ class _CategoryListState extends State<CategoryList> {
             itemBuilder: (ctx, i) {
               return ListTile(
                 title: Text(snapshot.data![i].category),
-                trailing: IconButton(
-                  icon: Icon(Icons.delete),
-                  onPressed: () {
-                    removeItem(snapshot.data![i].id);
-                  },
+                trailing: Wrap(
+                  children: [
+                    IconButton(
+                      icon: Icon(Icons.edit),
+                      onPressed: () => Navigator.pushNamed(context, EditCategoryScreen.routeName,
+                          arguments: snapshot.data![i]),
+                    ),
+                    IconButton(
+                      icon: Icon(Icons.delete),
+                      onPressed: () {
+                        removeItem(snapshot.data![i].id);
+                      },
+                    ),
+                  ]
                 ),
                 onTap: () => Navigator.pushNamed(context, EditCategoryScreen.routeName,
                 arguments: snapshot.data![i]),
