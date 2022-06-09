@@ -53,7 +53,8 @@ class _CategoryListState extends State<CategoryList> {
                   children: [
                     IconButton(
                       icon: Icon(Icons.edit),
-                      onPressed: () => Navigator.pushNamed(context, EditCategoryScreen.routeName,
+                      onPressed: () =>
+                          Navigator.pushNamed(context, EditCategoryScreen.routeName,
                           arguments: snapshot.data![i]),
                     ),
                     IconButton(

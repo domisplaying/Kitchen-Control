@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kitchen_control/models/category.dart';
+import 'package:kitchen_control/models/item.dart';
 
 class FirestoreService {
   Stream<List<Category>> getCategories() {
@@ -24,6 +25,32 @@ class FirestoreService {
   removeCategory(id) {
     return FirebaseFirestore.instance
         .collection("storage")
+        .doc(id)
+        .delete();
+  }
+  Stream<List<Item>> getItems(String category) {
+    return FirebaseFirestore.instance
+        .collection("items")
+        .where("category", isEqualTo: category)
+        .snapshots()
+        .map((snapshot) => snapshot.docs
+        .map<Item>((doc) => Item.fromMap(doc.data(), doc.id))
+        .toList());
+  }
+  addItem(category, item) {
+    return FirebaseFirestore.instance
+        .collection("/storage" + category + "/items")
+        .add({"item": item});
+  }
+  editItem(category, id, item) {
+    return FirebaseFirestore.instance
+        .collection("/storage" + category + "/items")
+        .doc(id)
+        .set({"item": item});
+  }
+  removeItem(category, id) {
+    return FirebaseFirestore.instance
+        .collection("/storage" + category + "/items")
         .doc(id)
         .delete();
   }

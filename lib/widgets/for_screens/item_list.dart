@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:kitchen_control/models/category.dart';
+import 'package:kitchen_control/models/item.dart';
+import 'package:kitchen_control/screens/edit_item_screen.dart';
+import 'package:kitchen_control/services/firestore_service.dart';
 
 class ItemList extends StatefulWidget {
 
@@ -7,10 +11,15 @@ class ItemList extends StatefulWidget {
 }
 
 class _ItemListState extends State<ItemList> {
+  FirestoreService fsService = FirestoreService();
+
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<List<Category>>(
-      stream: fsService.getCategories(),
+    Category selectedCategory = ModalRoute.of(context)?.settings.arguments as Category;
+    print(selectedCategory.id);
+
+    return StreamBuilder<List<Item>>(
+      stream: fsService.getItems(selectedCategory.category),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(child: CircularProgressIndicator());
@@ -20,24 +29,26 @@ class _ItemListState extends State<ItemList> {
               shrinkWrap: true,
               itemBuilder: (ctx, i) {
                 return ListTile(
-                  title: Text(snapshot.data![i].category),
+                  title: Text(snapshot.data![i].item),
                   trailing: Wrap(
                       children: [
                         IconButton(
                           icon: Icon(Icons.edit),
-                          onPressed: () => Navigator.pushNamed(context, EditCategoryScreen.routeName,
-                              arguments: snapshot.data![i]),
+                          onPressed: () => Navigator.pushNamed(context, EditItemScreen.routeName,
+                              //arguments: snapshot.data![i]
+                             ),
                         ),
                         IconButton(
                           icon: Icon(Icons.delete),
                           onPressed: () {
-                            removeItem(snapshot.data![i].id);
+                            print("Delete");
                           },
                         ),
                       ]
                   ),
-                  onTap: () => Navigator.pushNamed(context, ItemScreen.routeName,
-                      arguments: snapshot.data![i]),
+                  onTap: () => Navigator.pushNamed(context, EditItemScreen.routeName,
+                      //arguments: snapshot.data![i]
+                 ),
                 );
               },
               separatorBuilder: (ctx, i) {

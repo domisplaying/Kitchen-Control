@@ -20,6 +20,7 @@ class EditCategoryScreen extends StatelessWidget {
     if (isValid) {
       form.currentState!.save();
       print(category);
+      print("Id of category" + id);
 
       FirestoreService fsService = FirestoreService();
       fsService.editCategory(id, category);
