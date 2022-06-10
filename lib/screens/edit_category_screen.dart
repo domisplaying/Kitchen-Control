@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/category.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
-import 'package:kitchen_control/widgets/closing/closing_edit_category.dart';
+import 'package:kitchen_control/widgets/closing/closing_add_edit.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
 
@@ -47,7 +47,7 @@ class EditCategoryScreen extends StatelessWidget {
             child: Column(
               children: [
                 spacing_widget_10(),
-                ClosingEditCategory(),
+                ClosingAddEdit(),
                 Center(
                   child: Image.asset("images/painting_logo.PNG"),
                 ),

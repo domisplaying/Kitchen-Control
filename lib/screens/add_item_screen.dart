@@ -3,6 +3,7 @@ import 'package:kitchen_control/models/category.dart';
 import 'package:kitchen_control/screens/home_screen.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
+import 'package:kitchen_control/widgets/closing/closing_add_edit.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
@@ -48,7 +49,7 @@ class AddItemScreen extends StatelessWidget {
             child: Column(
               children: [
                 spacing_widget_10(),
-                //closing button
+                ClosingAddEdit(),
                 Center(
                   child: Image.asset("images/painting_logo.PNG"),
                 ),
@@ -92,7 +93,12 @@ class AddItemScreen extends StatelessWidget {
                     onSaved: (value) { quantity = int.parse(value!); },
                   ),
                 ),
-                spacing_widget_50(),
+                spacing_widget_20(),
+                Divider(
+                  thickness: 10,
+                  color: Colors.black,
+                ),
+                spacing_widget_20(),
                 ButtonTheme(
                   height: 200,
                   minWidth: 100,
@@ -119,11 +125,7 @@ class AddItemScreen extends StatelessWidget {
                   ),
                 ),
                 spacing_widget_20(),
-                Divider(
-                  thickness: 10,
-                  color: Colors.black,
-                ),
-                spacing_widget_20(),
+                //spacing_widget_20(),
               ],
             ),
           )),

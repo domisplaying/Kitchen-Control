@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 
-class ClosingAddCategory extends StatelessWidget {
+class ClosingAddEdit extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {

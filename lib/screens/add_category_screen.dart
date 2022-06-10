@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
-import 'package:kitchen_control/widgets/closing/closing_add_category.dart';
+import 'package:kitchen_control/widgets/closing/closing_add_edit.dart';
 
 import '../widgets/spacing/spacing_widget_10.dart';
-import '../widgets/spacing/spacing_widget_100.dart';
 import '../widgets/spacing/spacing_widget_20.dart';
 import '../widgets/spacing/spacing_widget_50.dart';
 
@@ -44,7 +43,7 @@ class AddCategoryScreen extends StatelessWidget {
             child: Column(
               children: [
                 spacing_widget_10(),
-                ClosingAddCategory(),
+                ClosingAddEdit(),
                 Center(
                   child: Image.asset("images/painting_logo.PNG"),
                 ),
