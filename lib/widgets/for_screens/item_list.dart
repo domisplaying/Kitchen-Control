@@ -15,6 +15,28 @@ class ItemList extends StatefulWidget {
 class _ItemListState extends State<ItemList> {
   FirestoreService fsService = FirestoreService();
 
+  void removeItem(String id) {
+    showDialog<Null>(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text('Confirmation'),
+            content: Text('Are you sure you want to delete?'),
+            actions: [
+              TextButton(onPressed: () {
+                setState(() {
+                  fsService.removeItem(id);
+                });
+                Navigator.of(context).pop();
+              }, child: Text('Yes')),
+              TextButton(onPressed: () {
+                Navigator.of(context).pop();
+              }, child: Text('No')),
+            ],
+          );
+        });
+  }
+
   @override
   Widget build(BuildContext context) {
     Category selectedCategory = ModalRoute.of(context)?.settings.arguments as Category;
@@ -51,19 +73,19 @@ class _ItemListState extends State<ItemList> {
                   shrinkWrap: true,
                   itemBuilder: (ctx, i) {
                     return ListTile(
-                      title: Text(snapshot.data![i].item),
+                      title: Text(snapshot.data![i].item + " : " + snapshot.data![i].quantity.toString()),
                       trailing: Wrap(
                           children: [
                             IconButton(
                               icon: Icon(Icons.edit),
                               onPressed: () => Navigator.pushNamed(context, EditItemScreen.routeName,
-                                  //arguments: snapshot.data![i]
+                                  arguments: snapshot.data![i]
                                  ),
                             ),
                             IconButton(
                               icon: Icon(Icons.delete),
                               onPressed: () {
-                                print("Delete");
+                                removeItem(snapshot.data![i].id);
                               },
                             ),
                           ]

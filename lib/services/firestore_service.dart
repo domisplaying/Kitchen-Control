@@ -42,13 +42,13 @@ class FirestoreService {
         .collection("items")
         .add({"item": item, "quantity": quantity, "category": category});
   }
-  editItem(category, id, item) {
+  editItem(id, item, quantity, category) {
     return FirebaseFirestore.instance
         .collection("items")
         .doc(id)
-        .set({"item": item});
+        .set({"item": item, "quantity" : quantity, "category": category});
   }
-  removeItem(category, id) {
+  removeItem(id) {
     return FirebaseFirestore.instance
         .collection("items")
         .doc(id)

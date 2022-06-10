@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:kitchen_control/screens/add_category_screen.dart';
 import 'package:kitchen_control/screens/add_item_screen.dart';
 import 'package:kitchen_control/screens/edit_category_screen.dart';
+import 'package:kitchen_control/screens/edit_item_screen.dart';
 import 'package:kitchen_control/screens/item_screen.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/screens/login_screen.dart';
@@ -47,6 +48,9 @@ class MyApp extends StatelessWidget {
           },
           AddItemScreen.routeName: (_) {
             return AddItemScreen();
+          },
+          EditItemScreen.routeName: (_) {
+            return EditItemScreen();
           }
         },
       ),
