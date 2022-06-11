@@ -23,6 +23,7 @@ class MyApp extends StatelessWidget {
     return FutureBuilder(
       future: Firebase.initializeApp(),
       builder: (ctx, snapshot) => MaterialApp(
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(
             primarySwatch: Colors.orange,
             scaffoldBackgroundColor: Color(0xFF9FE2BF)),

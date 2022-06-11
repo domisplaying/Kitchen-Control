@@ -44,35 +44,49 @@ class _CategoryListState extends State<CategoryList> {
           return Center(child: CircularProgressIndicator());
         }
         else {
-          return ListView.separated(
-            shrinkWrap: true,
-            itemBuilder: (ctx, i) {
-              return ListTile(
-                title: Text(snapshot.data![i].category),
-                trailing: Wrap(
-                  children: [
-                    IconButton(
-                      icon: Icon(Icons.edit),
-                      onPressed: () =>
-                          Navigator.pushNamed(context, EditCategoryScreen.routeName,
-                          arguments: snapshot.data![i]),
+          return ListTileTheme(
+            iconColor: Color(0xFF4169E1),
+            textColor: Colors.black,
+            tileColor: Color(0xFFCD7F32),
+            style: ListTileStyle.list,
+            dense: true,
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemBuilder: (ctx, i) {
+                return Card(
+                  shape: RoundedRectangleBorder(
+                    side: BorderSide(
+                      color: Colors.black
                     ),
-                    IconButton(
-                      icon: Icon(Icons.delete),
-                      onPressed: () {
-                        removeItem(snapshot.data![i].id);
-                      },
+                  ),
+                  elevation: 6,
+                  margin: EdgeInsets.only(bottom: 20),
+                  child: ListTile(
+                    title: Text(snapshot.data![i].category, style: TextStyle(fontSize: 18),),
+                    trailing: Wrap(
+                      children: [
+                        IconButton(
+                          icon: Icon(Icons.edit),
+                          onPressed: () =>
+                              Navigator.pushNamed(context, EditCategoryScreen.routeName,
+                              arguments: snapshot.data![i]),
+                        ),
+                        IconButton(
+                          icon: Icon(Icons.delete),
+                          onPressed: () {
+                            removeItem(snapshot.data![i].id);
+                            //function to remove items in the category as well
+                          },
+                        ),
+                      ]
                     ),
-                  ]
-                ),
-                onTap: () => Navigator.pushNamed(context, ItemScreen.routeName,
-                arguments: snapshot.data![i]),
-              );
-            },
-            separatorBuilder: (ctx, i) {
-              return Divider(height: 3, color: Colors.blueGrey,);
-            },
-            itemCount: snapshot.data!.length
+                    onTap: () => Navigator.pushNamed(context, ItemScreen.routeName,
+                    arguments: snapshot.data![i]),
+                  ),
+                );
+              },
+              itemCount: snapshot.data!.length
+            ),
           );
         }
       },

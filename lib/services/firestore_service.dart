@@ -28,6 +28,16 @@ class FirestoreService {
         .doc(id)
         .delete();
   }
+  removeCategoryItems(category) {
+    List ids = getItems(category) as List;
+    for(int i = 0; i < ids.length; i++) {
+      FirebaseFirestore.instance
+          .collection("items")
+          .doc(ids[i])
+          .delete();
+    }
+  }
+
   Stream<List<Item>> getItems(String category) {
     return FirebaseFirestore.instance
         .collection("items")

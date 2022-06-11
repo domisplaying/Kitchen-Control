@@ -89,8 +89,10 @@ class EditItemScreen extends StatelessWidget {
                     validator: (value) {
                       if (value == null)
                         return "Please provide a quantity for the Item.";
-                      else if (double.tryParse(value) == null)
+                      else if (int.tryParse(value) == null)
                         return "Please provide a valid quantity for the Item.";
+                      else if (int.tryParse(value)! < 1)
+                        return "Please provide a quantity that is more than 1";
                       else
                         return null;
                     },

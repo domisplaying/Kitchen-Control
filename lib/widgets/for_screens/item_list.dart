@@ -5,6 +5,7 @@ import 'package:kitchen_control/screens/add_item_screen.dart';
 import 'package:kitchen_control/screens/edit_item_screen.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
+import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
 
 class ItemList extends StatefulWidget {
 
@@ -69,36 +70,51 @@ class _ItemListState extends State<ItemList> {
                       ),
                       label: Text("Add Item"))
               ),
-              ListView.separated(
-                  shrinkWrap: true,
-                  itemBuilder: (ctx, i) {
-                    return ListTile(
-                      title: Text(snapshot.data![i].item + " : " + snapshot.data![i].quantity.toString()),
-                      trailing: Wrap(
-                          children: [
-                            IconButton(
-                              icon: Icon(Icons.edit),
-                              onPressed: () => Navigator.pushNamed(context, EditItemScreen.routeName,
-                                  arguments: snapshot.data![i]
-                                 ),
-                            ),
-                            IconButton(
-                              icon: Icon(Icons.delete),
-                              onPressed: () {
-                                removeItem(snapshot.data![i].id);
-                              },
-                            ),
-                          ]
-                      ),
-                      onTap: () => Navigator.pushNamed(context, EditItemScreen.routeName,
-                          //arguments: snapshot.data![i]
-                     ),
-                    );
-                  },
-                  separatorBuilder: (ctx, i) {
-                    return Divider(height: 3, color: Colors.blueGrey,);
-                  },
-                  itemCount: snapshot.data!.length
+              spacing_widget_50(),
+              ListTileTheme(
+                iconColor: Color(0xFF4169E1),
+                textColor: Colors.black,
+                tileColor: Color(0xFFCD7F32),
+                style: ListTileStyle.list,
+                dense: true,
+                child: ListView.builder(
+                    shrinkWrap: true,
+                    itemBuilder: (ctx, i) {
+                      return Card(
+                        shape: RoundedRectangleBorder(
+                          side: BorderSide(
+                              color: Colors.black
+                          ),
+                        ),
+                        elevation: 6,
+                        margin: EdgeInsets.only(bottom: 20),
+                        child: ListTile(
+                          title: Text(snapshot.data![i].item + " : " + snapshot.data![i].quantity.toString(),
+                              style: TextStyle(fontSize: 18),),
+                          trailing: Wrap(
+                              children: [
+                                IconButton(
+                                  icon: Icon(Icons.edit),
+                                  onPressed: () => Navigator.pushNamed(context, EditItemScreen.routeName,
+                                      arguments: snapshot.data![i]
+                                     ),
+                                ),
+                                IconButton(
+                                  icon: Icon(Icons.delete),
+                                  onPressed: () {
+                                    removeItem(snapshot.data![i].id);
+                                  },
+                                ),
+                              ]
+                          ),
+                          onTap: () => Navigator.pushNamed(context, EditItemScreen.routeName,
+                              //arguments: snapshot.data![i]
+                         ),
+                        ),
+                      );
+                    },
+                    itemCount: snapshot.data!.length
+                ),
               ),
             ],
           );
