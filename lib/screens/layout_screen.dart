@@ -14,7 +14,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
   int selectedIndex = 0;
 
   final screens = [HomeScreen(), SearchScreen(), SettingsScreen()];
-  final titles = ["My Kitchen", "Search Recipes", "General Settings"];
+  final titles = ["My Kitchen", "Search Recipes", "Settings"];
 
   @override
   Widget build(BuildContext context) {
