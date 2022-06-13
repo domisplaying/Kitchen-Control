@@ -87,7 +87,7 @@ class _ItemListState extends State<ItemList> {
                           ),
                         ),
                         elevation: 6,
-                        margin: EdgeInsets.only(bottom: 20),
+                        margin: EdgeInsets.all(10),
                         child: ListTile(
                           title: Text(snapshot.data![i].item + " : " + snapshot.data![i].quantity.toString(),
                               style: TextStyle(fontSize: 18),),

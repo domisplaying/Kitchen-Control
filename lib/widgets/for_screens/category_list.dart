@@ -60,7 +60,7 @@ class _CategoryListState extends State<CategoryList> {
                     ),
                   ),
                   elevation: 6,
-                  margin: EdgeInsets.only(bottom: 20),
+                  margin: EdgeInsets.all(10),
                   child: ListTile(
                     title: Text(snapshot.data![i].category, style: TextStyle(fontSize: 18),),
                     trailing: Wrap(
