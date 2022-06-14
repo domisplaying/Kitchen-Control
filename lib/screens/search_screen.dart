@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/recipes.dart';
+
+import 'package:kitchen_control/screens/recipe_screen.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:http/http.dart' as http;
@@ -23,7 +25,8 @@ class _SearchScreenState extends State<SearchScreen> {
       Recipes recipes = Recipes(
         url: e['recipe']['uri'],
         image: e['recipe']['image'],
-        label: e['recipe']['label']
+        label: e['recipe']['label'],
+        ingredientLines: e['recipe']['ingredientLines']
       );
       setState(() {
         list.add(recipes);
@@ -32,7 +35,6 @@ class _SearchScreenState extends State<SearchScreen> {
   }
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     getApiData();
   }
@@ -66,7 +68,8 @@ class _SearchScreenState extends State<SearchScreen> {
               itemBuilder: (context, i) {
               final x = list[i];
               return InkWell(
-                //onTap: () => Navigator.pushNamed(context, AccountScreen.routeName),
+                onTap: () => Navigator.pushNamed(context, RecipeScreen.routeName,
+                  arguments: x),
                 child: Column(
                   children: [
                     Divider(

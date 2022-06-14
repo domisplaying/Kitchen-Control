@@ -9,6 +9,7 @@ import 'package:kitchen_control/screens/general_settings_screen.dart';
 import 'package:kitchen_control/screens/item_screen.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/screens/login_screen.dart';
+import 'package:kitchen_control/screens/recipe_screen.dart';
 import 'package:kitchen_control/screens/set_timer_screen.dart';
 import 'package:kitchen_control/screens/signup_screen.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
@@ -64,6 +65,9 @@ class MyApp extends StatelessWidget {
           },
           SetTimerScreen.routeName: (_) {
             return SetTimerScreen();
+          },
+          RecipeScreen.routeName: (_) {
+            return RecipeScreen();
           }
         },
       ),
