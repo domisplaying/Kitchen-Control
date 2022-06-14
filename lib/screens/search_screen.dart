@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/recipes.dart';
+import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:http/http.dart' as http;
 
@@ -22,7 +23,6 @@ class _SearchScreenState extends State<SearchScreen> {
       Recipes recipes = Recipes(
         url: e['recipe']['uri'],
         image: e['recipe']['image'],
-        source: e['recipe']['source'],
         label: e['recipe']['label']
       );
       setState(() {
@@ -58,7 +58,7 @@ class _SearchScreenState extends State<SearchScreen> {
               shrinkWrap: true,
               primary: true,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2, //number of items displayed in one row
+                crossAxisCount: 1, //number of items displayed in one row
                 crossAxisSpacing: 15,
                 mainAxisSpacing: 15
             ),
@@ -67,33 +67,23 @@ class _SearchScreenState extends State<SearchScreen> {
               final x = list[i];
               return InkWell(
                 //onTap: () => Navigator.pushNamed(context, AccountScreen.routeName),
-                child: Container(
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      fit: BoxFit.fill,
-                      image: NetworkImage(x.image.toString())
-                    )
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        child: Center(
-                            child: Text(x.label.toString())),
-                        height: 40,
-                        color: Colors.black.withOpacity(0.5),
-                        padding: EdgeInsets.all(3),
-                      ),
-                      Container(
-                        child: Center(
-                            child: Text("Source : " + x.source.toString())),
-                        height: 40,
-                        color: Colors.black.withOpacity(0.5),
-                        padding: EdgeInsets.all(3),
-                      )
-                    ],
-                  ),
-                ),
+                child: Column(
+                  children: [
+                    Divider(
+                      thickness: 10,
+                      color: Color(0xFFCD7F32),
+                    ),
+                    spacing_widget_20(),
+                    Center(
+                      child: Text(x.label.toString(), style: TextStyle(fontSize: 20),),
+                    ),
+                    spacing_widget_10(),
+                    Image.network(
+                      x.image.toString(),
+                      height: 250,
+                    ),
+                  ],
+                )
               );
               },
             )
