@@ -5,44 +5,18 @@ import 'package:kitchen_control/widgets/spacing/spacing_widget_100.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
 
-class SetTimerScreen extends StatefulWidget {
+class SetTimerScreen extends StatelessWidget {
   static String routeName = "/setTimer";
-
-  @override
-  State<SetTimerScreen> createState() => _SetTimerScreenState();
-}
-
-class _SetTimerScreenState extends State<SetTimerScreen> {
   var form = GlobalKey<FormState>();
 
-  int hours = 0;
-  int minutes = 0;
-  int seconds = 0;
-  Duration duration = Duration();
-  Timer? timer;
+  int? hours;
+  int? minutes;
+  int? seconds;
 
-  @override
-  void initState() {
-    super.initState();
-
-    setState(() {
-    });
-  }
-
-  void countdown() {
-    final decreaseSeconds = -1;
-    setState(() {
-      final seconds = duration.inSeconds + decreaseSeconds;
-      duration = Duration(seconds: seconds);
-    });
-  }
-
-  void startTimer() {
+  StartTimer() {
     bool isValid = form.currentState!.validate();
 
     if (isValid) {
-      timer = Timer.periodic(Duration(hours: hours, minutes: minutes, seconds: seconds),
-          (_) => countdown());
       form.currentState!.save();
       print(hours.toString() + " " + minutes.toString() + " " + seconds.toString());
     }
@@ -83,7 +57,6 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                     decoration: InputDecoration(
                       hintText: "hh",
                     ),
-                    initialValue: hours.toString(),
                     keyboardType: TextInputType.number,
                     validator: (value) {
                       if (int.parse(value!) > 24)
@@ -102,7 +75,6 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                     decoration: InputDecoration(
                       hintText: "mm",
                     ),
-                    initialValue: minutes.toString(),
                     keyboardType: TextInputType.number,
                     validator: (value) {
                       if (int.parse(value!) > 60)
@@ -119,7 +91,6 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                     decoration: InputDecoration(
                       hintText: "ss",
                     ),
-                    initialValue: seconds.toString(),
                     keyboardType: TextInputType.number,
                     validator: (value) {
                       if (int.parse(value!) > 60)
@@ -141,7 +112,7 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                       onPrimary: Colors.black,
                     ),
                     onPressed: () {
-                      startTimer();
+                      StartTimer();
                     },
                     child: Text("Start Timer", style:
                     TextStyle(
@@ -152,22 +123,8 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                 ),
               ],
             ),
-            spacing_widget_20(),
-            displayTimer()
           ],
         ),
-      ),
-    );
-  }
-  Widget displayTimer() {
-    String twoDigits(int n) => n.toString().padLeft(2, "0");
-    final hoursDisplay = twoDigits(duration.inHours);
-    final minutesDisplay = twoDigits(duration.inMinutes.remainder(60));
-    final secondsDisplay = twoDigits(duration.inSeconds.remainder(60));
-
-    return Center(
-      child: Text("$hoursDisplay:$minutesDisplay:$secondsDisplay",
-        style: TextStyle(fontSize: 18),
       ),
     );
   }
