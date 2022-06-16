@@ -16,15 +16,11 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
   var form = GlobalKey<FormState>();
 
   int? hours;
-
   int? minutes;
-
   int? seconds;
 
   Timer? countdownTimer;
-
-  int start = 10;
-
+  bool countingdown = false;
   int length = 0;
 
   startTimer() {
@@ -32,15 +28,21 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
 
     if (isValid) {
       form.currentState!.save();
+      countingdown = true;
       print(hours.toString() + " " + minutes.toString() + " " + seconds.toString());
       length = hours! * 3600 + minutes! * 60 + seconds!;
 
       const oneSec = const Duration(seconds: 1);
+      if (countdownTimer != null) { //if the button is clicked again, reset the timer and the countdown
+        countdownTimer!.cancel();
+        length = hours! * 3600 + minutes! * 60 + seconds!;
+      }
       countdownTimer = new Timer.periodic(
           oneSec,
           (Timer timer) {
             if (length == 0) {
               setState(() {
+                countingdown = false;
                 timer.cancel();
               });
             } else {
@@ -55,9 +57,17 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
     }
   }
 
+  resetTimer() {
+    setState(() {
+      countingdown = false;
+      countdownTimer!.cancel();
+    });
+  }
+
   @override
   void dispose() {
     countdownTimer!.cancel();
+    countingdown = false;
     super.dispose();
   }
 
@@ -80,91 +90,123 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                 size: 150,
               ),
             ),
-            spacing_widget_100(),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(
-                  width: 100,
-                ),
-                Expanded(
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      hintText: "hh",
-                    ),
-                    keyboardType: TextInputType.number,
-                    validator: (value) {
-                      if (int.parse(value!) > 24)
-                        return "Hours cannot be more than 24";
-                      else if (int.parse(value) < 0)
-                        return "Hours cannot be less than 0";
-                      else
-                        return null;
-                    },
-                    onSaved: (value) { hours = int.parse(value!); },
+            spacing_widget_50(),
+            Offstage(
+              offstage: countingdown, //if its counting down make it disappear
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: 100,
                   ),
-                ),
-                Text(" : "),
-                Expanded(
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      hintText: "mm",
-                    ),
-                    keyboardType: TextInputType.number,
-                    validator: (value) {
-                      if (int.parse(value!) > 60)
-                        return "Minutes cannot be more than 60";
-                      else if (int.parse(value) < 0)
-                        return "Minutes cannot be below 0";
-                    },
-                    onSaved: (value) { minutes = int.parse(value!); },
-                  ),
-                ),
-                Text(" : "),
-                Expanded(
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      hintText: "ss",
-                    ),
-                    keyboardType: TextInputType.number,
-                    validator: (value) {
-                      if (int.parse(value!) > 60)
-                        return "Seconds cannot be more than 60";
-                      else if (int.parse(value) < 0)
-                        return "Seconds cannot be below 0";
-                    },
-                    onSaved: (value) { seconds = int.parse(value!); },
-                  ),
-                ),
-                ButtonTheme(
-                  height: 200,
-                  minWidth: 100,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      shape: StadiumBorder(),
-                      minimumSize: Size(120, 40),
-                      primary: Color(0xFFCD7F32),
-                      onPrimary: Colors.black,
-                    ),
-                    onPressed: () {
-                      startTimer();
-                    },
-                    child: Text("Start Timer", style:
-                    TextStyle(
-                        fontSize: 18
-                    ),
+                  Expanded(
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        hintText: "hh",
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (value) {
+                        if (int.parse(value!) > 24)
+                          return "Hours cannot be more than 24";
+                        else if (int.parse(value) < 0)
+                          return "Hours cannot be less than 0";
+                        else
+                          return null;
+                      },
+                      onSaved: (value) { hours = int.parse(value!); },
                     ),
                   ),
-                ),
-              ],
+                  Text(" : "),
+                  Expanded(
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        hintText: "mm",
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (value) {
+                        if (int.parse(value!) > 60)
+                          return "Minutes cannot be more than 60";
+                        else if (int.parse(value) < 0)
+                          return "Minutes cannot be below 0";
+                      },
+                      onSaved: (value) { minutes = int.parse(value!); },
+                    ),
+                  ),
+                  Text(" : "),
+                  Expanded(
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        hintText: "ss",
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (value) {
+                        if (int.parse(value!) > 60)
+                          return "Seconds cannot be more than 60";
+                        else if (int.parse(value) < 0)
+                          return "Seconds cannot be below 0";
+                      },
+                      onSaved: (value) { seconds = int.parse(value!); },
+                    ),
+                  ),
+                  ButtonTheme(
+                    height: 200,
+                    minWidth: 100,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        shape: StadiumBorder(),
+                        minimumSize: Size(120, 40),
+                        primary: Color(0xFFCD7F32),
+                        onPrimary: Colors.black,
+                      ),
+                      onPressed: () {
+                        startTimer();
+                      },
+                      child: Text("Start", style:
+                      TextStyle(
+                          fontSize: 18
+                      ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            RaisedButton(
-              onPressed: () {
-                startTimer();
-              },
-              child: Text("start"),
-            ),
-            Text("$length")
+            Offstage(
+              offstage: !countingdown,
+              child: Column(
+                  children: [
+                    Text("$length",
+                      style: TextStyle(fontSize: 18),
+                    ),
+                    spacing_widget_20(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ButtonTheme(
+                          height: 200,
+                          minWidth: 100,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              shape: StadiumBorder(),
+                              minimumSize: Size(120, 40),
+                              primary: Color(0xFFCD7F32),
+                              onPrimary: Colors.black,
+                            ),
+                            onPressed: () {
+                              resetTimer();
+                            },
+                            child: Text("Reset", style:
+                            TextStyle(
+                                fontSize: 18
+                            ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  ],
+              )
+            )
           ],
         ),
       ),
