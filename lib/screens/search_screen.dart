@@ -61,7 +61,6 @@ class _SearchScreenState extends State<SearchScreen> {
               primary: true,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 1, //number of items displayed in one row
-                crossAxisSpacing: 15,
                 mainAxisSpacing: 15
             ),
               itemCount: list.length,

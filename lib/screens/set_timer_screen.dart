@@ -5,20 +5,50 @@ import 'package:kitchen_control/widgets/spacing/spacing_widget_100.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
 
-class SetTimerScreen extends StatelessWidget {
+class SetTimerScreen extends StatefulWidget {
   static String routeName = "/setTimer";
+
+  @override
+  State<SetTimerScreen> createState() => _SetTimerScreenState();
+}
+
+class _SetTimerScreenState extends State<SetTimerScreen> {
   var form = GlobalKey<FormState>();
 
   int? hours;
+
   int? minutes;
+
   int? seconds;
 
-  StartTimer() {
+  Timer? countdownTimer;
+
+  int start = 10;
+
+  int length = 0;
+
+  startTimer() {
     bool isValid = form.currentState!.validate();
 
     if (isValid) {
       form.currentState!.save();
       print(hours.toString() + " " + minutes.toString() + " " + seconds.toString());
+      length = hours! * 3600 + minutes! * 60 + seconds!;
+
+      const oneSec = const Duration(seconds: 1);
+      countdownTimer = new Timer.periodic(
+          oneSec,
+          (Timer timer) {
+            if (length == 0) {
+              setState(() {
+                timer.cancel();
+              });
+            } else {
+              setState(() {
+                length = length - 1;
+              });
+            }
+          });
     }
     else {
       print("Somethin is wrong");
@@ -26,6 +56,11 @@ class SetTimerScreen extends StatelessWidget {
   }
 
   @override
+  void dispose() {
+    countdownTimer!.cancel();
+    super.dispose();
+  }
+
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -112,7 +147,7 @@ class SetTimerScreen extends StatelessWidget {
                       onPrimary: Colors.black,
                     ),
                     onPressed: () {
-                      StartTimer();
+                      startTimer();
                     },
                     child: Text("Start Timer", style:
                     TextStyle(
@@ -123,6 +158,13 @@ class SetTimerScreen extends StatelessWidget {
                 ),
               ],
             ),
+            RaisedButton(
+              onPressed: () {
+                startTimer();
+              },
+              child: Text("start"),
+            ),
+            Text("$length")
           ],
         ),
       ),

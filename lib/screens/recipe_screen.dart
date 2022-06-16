@@ -43,19 +43,25 @@ class RecipeScreen extends StatelessWidget {
                 primary: true,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 1, //number of items displayed in one row
-                  crossAxisSpacing: 15,
-                  mainAxisSpacing: 15
+                  mainAxisSpacing: 0
                 ),
-                itemCount: ingredients!.length,
+                itemCount: ingredients.length,
                 itemBuilder: (ctx, i) {
-                  return Column(
-                    children: [
-                      Text(ingredients[i].toString(), style: TextStyle(fontSize: 20),),
-                      spacing_widget_10(),
-                    ],
+                  return InkWell(
+                    child: Text(ingredients[i].toString(), style: TextStyle(fontSize: 20),),
+                      //spacing_widget_10(),
                   );
                 }
-              )
+              ),
+              spacing_widget_10(),
+              Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text("Steps", style: TextStyle(fontSize: 25),)),
+              spacing_widget_20(),
+              Divider(
+                thickness: 10,
+                color: Color(0xFFCD7F32),
+              ),
             ],
           ),
         ),
