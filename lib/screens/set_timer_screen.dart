@@ -19,6 +19,11 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
   int? minutes;
   int? seconds;
 
+  int? hoursDisplayed;
+  int? minutesDisplayed;
+  int? secondsDisplayed;
+  String timeDisplayed = "";
+
   Timer? countdownTimer;
   bool countingdown = false;
   int length = 0;
@@ -48,6 +53,12 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
             } else {
               setState(() {
                 length = length - 1;
+                hoursDisplayed = (length/3600).toInt();
+                minutesDisplayed = ((length - (hoursDisplayed! * 3600))/60).toInt();
+                secondsDisplayed = (length%60);
+                timeDisplayed = hoursDisplayed.toString().padLeft(2, "0") + ":"
+                + minutesDisplayed.toString().padLeft(2, "0") + ":"
+                + secondsDisplayed.toString().padLeft(2, "0");
               });
             }
           });
@@ -175,7 +186,7 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
               offstage: !countingdown,
               child: Column(
                   children: [
-                    Text("$length",
+                    Text("$timeDisplayed",
                       style: TextStyle(fontSize: 18),
                     ),
                     spacing_widget_20(),
