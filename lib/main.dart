@@ -16,12 +16,50 @@ import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_100.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  String selectedTheme = "Orange";
+  SharedPreferences? prefs;
+
+  MaterialColor themeColor = Colors.orange;
+
+  @override
+  void initState() {
+// TODO: implement initState
+    super.initState();
+    loadSharedPref();
+  }
+  void loadSharedPref() async {
+    prefs = await SharedPreferences.getInstance();
+    if (prefs!.containsKey('selectedTheme'))
+      setTheme(prefs!.getString('selectedTheme'));
+  }
+
+  void setTheme(themeChosen) {
+    print(themeChosen);
+    selectedTheme = themeChosen;
+    prefs!.setString('selectedTheme', selectedTheme);
+
+    setState(() {
+      if (selectedTheme == "Orange")
+        themeColor = Colors.orange;
+      else if (selectedTheme == "Purple")
+        themeColor = Colors.purple;
+      else if (selectedTheme == "Pink")
+        themeColor = Colors.pink;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
@@ -29,7 +67,7 @@ class MyApp extends StatelessWidget {
       builder: (ctx, snapshot) => MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-            primarySwatch: Colors.orange,
+            primarySwatch: themeColor,
             scaffoldBackgroundColor: Color(0xFF9FE2BF)),
         home: MainScreen(),
         routes: {
@@ -61,7 +99,7 @@ class MyApp extends StatelessWidget {
             return AccountScreen();
           },
           GeneralSettingsScreen.routeName: (_) {
-            return GeneralSettingsScreen();
+            return GeneralSettingsScreen(setTheme);
           },
           SetTimerScreen.routeName: (_) {
             return SetTimerScreen();
