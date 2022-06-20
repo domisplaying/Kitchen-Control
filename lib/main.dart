@@ -67,8 +67,8 @@ class _MyAppState extends State<MyApp> {
       builder: (ctx, snapshot) => MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-            primarySwatch: themeColor,
-            scaffoldBackgroundColor: Color(0xFF9FE2BF)),
+          primarySwatch: themeColor,
+          scaffoldBackgroundColor: Color(0xFF9FE2BF)),
         home: MainScreen(),
         routes: {
           LoginScreen.routeName: (_) {

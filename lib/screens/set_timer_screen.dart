@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:kitchen_control/widgets/spacing/spacing_widget_100.dart';
+import 'package:kitchen_control/services/notifications.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
 
@@ -46,9 +46,16 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
           oneSec,
           (Timer timer) {
             if (length == 0) {
+              print("Does it work");
+              print("Does it really work");
               setState(() {
                 countingdown = false;
                 timer.cancel();
+                NotificationService.showNotification(
+                    title: "Timer has stopped",
+                    body: "Turn it off",
+                    payload: "Please work"
+                );
               });
             } else {
               setState(() {
@@ -172,7 +179,7 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                       onPressed: () {
                         startTimer();
                       },
-                      child: Text("Start", style:
+                      child: Text("Start Timer", style:
                       TextStyle(
                           fontSize: 18
                       ),
@@ -181,6 +188,7 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                   ),
                 ],
               ),
+
             ),
             Offstage(
               offstage: !countingdown,
@@ -217,9 +225,10 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                     )
                   ],
               )
-            )
+            ),
           ],
-        ),
+        )
+        ,
       ),
     );
   }
