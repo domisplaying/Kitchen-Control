@@ -10,7 +10,7 @@ class NotificationService {
         'channel name',
         'channel description',
         icon:"@mipmap/ic_launcher",//add this line
-        importance: Importance.max
+        importance: Importance.max //pop up on top of screen and sound
       )
     );
   }

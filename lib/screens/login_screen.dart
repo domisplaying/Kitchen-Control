@@ -33,7 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Container(
-          margin: EdgeInsets.only(top: 110, bottom: 110),
+          margin: EdgeInsets.only(top: 110),
           decoration: BoxDecoration(
               border: Border.all(color: Colors.black),
               color: Color(0xFF8FC1FF)),
