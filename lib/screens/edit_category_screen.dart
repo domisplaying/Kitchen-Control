@@ -62,7 +62,7 @@ class EditCategoryScreen extends StatelessWidget {
                     ),
                     keyboardType: TextInputType.text,
                     validator: (value) {
-                      if (value == null)
+                      if (value!.trim().isEmpty)
                         return 'Please provide a category.';
                       else if (value.length < 1)
                         return 'Please provide a category.';

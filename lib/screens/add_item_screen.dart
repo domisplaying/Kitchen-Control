@@ -63,7 +63,7 @@ class AddItemScreen extends StatelessWidget {
                     ),
                     keyboardType: TextInputType.text,
                     validator: (value) {
-                      if (value == null)
+                      if (value!.trim().isEmpty)
                         return 'Please provide an item.';
                       else if (value.length < 1)
                         return 'Please provide an item.';
@@ -83,7 +83,7 @@ class AddItemScreen extends StatelessWidget {
                     ),
                     keyboardType: TextInputType.number,
                     validator: (value) {
-                      if (value == null)
+                      if (value!.trim().isEmpty)
                         return "Please provide a quantity for the Item.";
                       else if (double.tryParse(value) == null)
                         return "Please provide a valid quantity for the Item.";

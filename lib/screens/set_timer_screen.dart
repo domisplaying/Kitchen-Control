@@ -46,8 +46,6 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
           oneSec,
           (Timer timer) {
             if (length == 0) {
-              print("Does it work");
-              print("Does it really work");
               setState(() {
                 countingdown = false;
                 timer.cancel();
@@ -69,9 +67,6 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
               });
             }
           });
-    }
-    else {
-      print("Somethin is wrong");
     }
   }
 

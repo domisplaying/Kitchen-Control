@@ -17,7 +17,7 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   List<Recipes> list = <Recipes>[];
-  final url = "https://api.edamam.com/search?q=chicken&app_id=3dd55b55&app_key=d7c17896c4f796423f27de584b831c95&from=0&to=100&calories=591-722&health=alcohol-free";
+  final url = "https://api.edamam.com/search?q=chicken&app_id=3dd55b55&app_key=d7c17896c4f796423f27de584b831c95&from=0&to=10&calories=591-722&health=alcohol-free";
   getApiData()async{
     var response =  await http.get(Uri.parse(url));
     Map json = jsonDecode(response.body);
@@ -65,10 +65,9 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
               itemCount: list.length,
               itemBuilder: (context, i) {
-              final x = list[i];
               return InkWell(
                 onTap: () => Navigator.pushNamed(context, RecipeScreen.routeName,
-                  arguments: x),
+                  arguments: list[i]),
                 child: Column(
                   children: [
                     Divider(
@@ -77,11 +76,11 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                     spacing_widget_20(),
                     Center(
-                      child: Text(x.label.toString(), style: TextStyle(fontSize: 20),),
+                      child: Text(list[i].label.toString(), style: TextStyle(fontSize: 20),),
                     ),
                     spacing_widget_10(),
                     Image.network(
-                      x.image.toString(),
+                      list[i].image.toString(),
                       height: 250,
                     ),
                   ],
