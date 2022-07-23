@@ -3,12 +3,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class Category {
   String id;
   String category;
-  List items;
 
-  Category({required this.id, required this.category, required this.items});
+  Category({required this.id, required this.category});
 
   Category.fromMap(Map <String, dynamic> snapshot, String id) :
       id = id,
-      category = snapshot["category"] ?? '',
-      items = snapshot["items"] ?? [];
+      category = snapshot["category"] ?? '';
 }
