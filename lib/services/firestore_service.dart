@@ -11,10 +11,10 @@ class FirestoreService {
         .map<Category>((doc) => Category.fromMap(doc.data(), doc.id))
         .toList());
   }
-  addCategory(category) {
+  addCategory(category, items) {
     return FirebaseFirestore.instance
         .collection("storage")
-        .add({"category": category});
+        .add({"category": category, "items": items});
   }
   editCategory(id, category) {
     return FirebaseFirestore.instance

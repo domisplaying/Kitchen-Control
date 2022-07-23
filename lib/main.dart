@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/screens/account_screen.dart';
@@ -12,6 +13,7 @@ import 'package:kitchen_control/screens/login_screen.dart';
 import 'package:kitchen_control/screens/recipe_screen.dart';
 import 'package:kitchen_control/screens/set_timer_screen.dart';
 import 'package:kitchen_control/screens/signup_screen.dart';
+import 'package:kitchen_control/services/auth_service.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_100.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
@@ -60,58 +62,61 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  AuthService authService = AuthService();
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
       future: Firebase.initializeApp(),
-      builder: (ctx, snapshot) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          primarySwatch: themeColor,
-          scaffoldBackgroundColor: Color(0xFF9FE2BF)),
-        home: MainScreen(),
-        routes: {
-          LoginScreen.routeName: (_) {
-            return LoginScreen();
-          },
-          SignupScreen.routeName: (_) {
-            return SignupScreen();
-          },
-          LayoutScreen.routeName: (_) {
-            return LayoutScreen();
-          },
-          AddCategoryScreen.routeName: (_) {
-            return AddCategoryScreen();
-          },
-          EditCategoryScreen.routeName: (_) {
-            return EditCategoryScreen();
-          },
-          ItemScreen.routeName: (_) {
-            return ItemScreen();
-          },
-          AddItemScreen.routeName: (_) {
-            return AddItemScreen();
-          },
-          EditItemScreen.routeName: (_) {
-            return EditItemScreen();
-          },
-          AccountScreen.routeName: (_) {
-            return AccountScreen();
-          },
-          GeneralSettingsScreen.routeName: (_) {
-            return GeneralSettingsScreen(setTheme);
-          },
-          SetTimerScreen.routeName: (_) {
-            return SetTimerScreen();
-          },
-          RecipeScreen.routeName: (_) {
-            return RecipeScreen();
-          }
-        },
-      ),
-    );
+      builder: (ctx, snapshot) =>
+              MaterialApp(
+                debugShowCheckedModeBanner: false,
+                theme: ThemeData(
+                    primarySwatch: themeColor,
+                    scaffoldBackgroundColor: Color(0xFF9FE2BF)),
+                home: MainScreen(),
+                routes: {
+                  LoginScreen.routeName: (_) {
+                    return LoginScreen();
+                  },
+                  SignupScreen.routeName: (_) {
+                    return SignupScreen();
+                  },
+                  LayoutScreen.routeName: (_) {
+                    return LayoutScreen();
+                  },
+                  AddCategoryScreen.routeName: (_) {
+                    return AddCategoryScreen();
+                  },
+                  EditCategoryScreen.routeName: (_) {
+                    return EditCategoryScreen();
+                  },
+                  ItemScreen.routeName: (_) {
+                    return ItemScreen();
+                  },
+                  AddItemScreen.routeName: (_) {
+                    return AddItemScreen();
+                  },
+                  EditItemScreen.routeName: (_) {
+                    return EditItemScreen();
+                  },
+                  AccountScreen.routeName: (_) {
+                    return AccountScreen();
+                  },
+                  GeneralSettingsScreen.routeName: (_) {
+                    return GeneralSettingsScreen(setTheme);
+                  },
+                  SetTimerScreen.routeName: (_) {
+                    return SetTimerScreen();
+                  },
+                  RecipeScreen.routeName: (_) {
+                    return RecipeScreen();
+                  }
+                },
+              )
+            );
+      }
   }
-}
 
 class MainScreen extends StatelessWidget {
   static String routeName = "/";
