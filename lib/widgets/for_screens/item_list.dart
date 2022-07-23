@@ -16,7 +16,7 @@ class ItemList extends StatefulWidget {
 class _ItemListState extends State<ItemList> {
   FirestoreService fsService = FirestoreService();
 
-  void removeItem(String id) {
+  void removeItem(category, id) {
     showDialog<Null>(
         context: context,
         builder: (context) {
@@ -26,7 +26,11 @@ class _ItemListState extends State<ItemList> {
             actions: [
               TextButton(onPressed: () {
                 setState(() {
-                  fsService.removeItem(id);
+                  print(id);
+                  print(category.itemNames[id]);
+                  category.itemNames.removeAt(id);
+                  category.itemQuantities.removeAt(id);
+                  fsService.addToCategory(category.id, category.category, category.itemNames, category.itemQuantities);
                 });
                 Navigator.of(context).pop();
               }, child: Text('Yes')),
@@ -40,86 +44,82 @@ class _ItemListState extends State<ItemList> {
 
   @override
   Widget build(BuildContext context) {
-    Category selectedCategory = ModalRoute.of(context)?.settings.arguments as Category;
+    Category selectedCategory = ModalRoute
+        .of(context)
+        ?.settings
+        .arguments as Category;
     print(selectedCategory.category);
 
-    return StreamBuilder<List<Item>>(
-      stream: fsService.getItems(selectedCategory.category),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator());
-        }
-        else {
-          return Column(
-            children: [
-              spacing_widget_20(),
-              Center(
-                  child: ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                          shape: StadiumBorder(),
-                          minimumSize: Size(180, 50),
-                          primary: Colors.white,
-                          onPrimary: Color(0XFF898989)
-                      ),
-                      onPressed: () =>
-                          Navigator.of(context).pushReplacementNamed(AddItemScreen.routeName,
-                              arguments: selectedCategory),
-                      icon: Icon(
-                        Icons.add,
-                        color: Color(0XFF4169E1),
-                      ),
-                      label: Text("Add Item"))
-              ),
-              spacing_widget_50(),
-              ListTileTheme(
-                iconColor: Color(0xFF4169E1),
-                textColor: Colors.black,
-                tileColor: Color(0xFFCD7F32),
-                style: ListTileStyle.list,
-                dense: true,
-                child: ListView.builder(
-                    shrinkWrap: true,
-                    itemBuilder: (ctx, i) {
-                      return Card(
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                              color: Colors.black
-                          ),
-                        ),
-                        elevation: 6,
-                        margin: EdgeInsets.all(10),
-                        child: ListTile(
-                          title: Text(snapshot.data![i].item + " : " + snapshot.data![i].quantity.toString(),
-                              style: TextStyle(fontSize: 18),),
-                          trailing: Wrap(
-                              children: [
-                                IconButton(
-                                  icon: Icon(Icons.edit),
-                                  onPressed: () => Navigator.pushNamed(context, EditItemScreen.routeName,
-                                      arguments: snapshot.data![i]
-                                     ),
-                                ),
-                                IconButton(
-                                  icon: Icon(Icons.delete),
-                                  onPressed: () {
-                                    removeItem(snapshot.data![i].id);
-                                  },
-                                ),
-                              ]
-                          ),
-                          onTap: () => Navigator.pushNamed(context, EditItemScreen.routeName,
-                              //arguments: snapshot.data![i]
-                         ),
-                        ),
-                      );
-                    },
-                    itemCount: snapshot.data!.length
+    return Column(
+      children: [
+        spacing_widget_20(),
+        Center(
+            child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                    shape: StadiumBorder(),
+                    minimumSize: Size(180, 50),
+                    primary: Colors.white,
+                    onPrimary: Color(0XFF898989)
                 ),
-              ),
-            ],
-          );
-        }
-      },
+                onPressed: () =>
+                    Navigator.of(context).pushReplacementNamed(
+                        AddItemScreen.routeName,
+                        arguments: selectedCategory),
+                icon: Icon(
+                  Icons.add,
+                  color: Color(0XFF4169E1),
+                ),
+                label: Text("Add Item"))
+        ),
+        spacing_widget_50(),
+        ListTileTheme(
+          iconColor: Color(0xFF4169E1),
+          textColor: Colors.black,
+          tileColor: Color(0xFFCD7F32),
+          style: ListTileStyle.list,
+          dense: true,
+          child: ListView.builder(
+              shrinkWrap: true,
+              itemBuilder: (ctx, i) {
+                return Card(
+                  shape: RoundedRectangleBorder(
+                    side: BorderSide(
+                        color: Colors.black
+                    ),
+                  ),
+                  elevation: 6,
+                  margin: EdgeInsets.all(10),
+                  child: ListTile(
+                    title: Text(selectedCategory.itemNames[i] + " : " +
+                        selectedCategory.itemQuantities[i].toString(),
+                      style: TextStyle(fontSize: 18),),
+                    trailing: Wrap(
+                        children: [
+                          IconButton(
+                            icon: Icon(Icons.edit),
+                            onPressed: () =>
+                                print("Hello"
+                                ),
+                          ),
+                          IconButton(
+                            icon: Icon(Icons.delete),
+                            onPressed: () {
+                              removeItem(selectedCategory, i);
+                            },
+                          ),
+                        ]
+                    ),
+                    onTap: () =>
+                        Navigator.pushNamed(context, EditItemScreen.routeName,
+                          //arguments: snapshot.data![i]
+                        ),
+                  ),
+                );
+              },
+              itemCount: selectedCategory.itemNames.length
+          ),
+        ),
+      ],
     );
   }
 }

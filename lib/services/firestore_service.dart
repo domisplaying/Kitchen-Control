@@ -11,10 +11,10 @@ class FirestoreService {
         .map<Category>((doc) => Category.fromMap(doc.data(), doc.id))
         .toList());
   }
-  addCategory(category) {
+  addCategory(category, itemNames, itemQuantities) {
     return FirebaseFirestore.instance
         .collection("storage")
-        .add({"category": category});
+        .add({"category": category, "itemNames": itemNames, "itemQuantities": itemQuantities});
   }
   editCategory(id, category) {
     return FirebaseFirestore.instance
@@ -63,5 +63,11 @@ class FirestoreService {
         .collection("items")
         .doc(id)
         .delete();
+  }
+  addToCategory(id, category, itemNames, itemQuantities) {
+    return FirebaseFirestore.instance
+        .collection("storage")
+        .doc(id)
+        .set({"category": category, "itemNames": itemNames, "itemQuantities": itemQuantities});
   }
 }
