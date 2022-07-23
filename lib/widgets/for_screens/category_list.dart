@@ -41,9 +41,11 @@ class _CategoryListState extends State<CategoryList> {
       stream: fsService.getCategories(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
+          print("Error?");
           return Center(child: CircularProgressIndicator());
         }
         else {
+          //print(snapshot);
           return ListTileTheme(
             iconColor: Color(0xFF4169E1),
             textColor: Colors.black,
@@ -62,7 +64,7 @@ class _CategoryListState extends State<CategoryList> {
                   elevation: 6,
                   margin: EdgeInsets.all(10),
                   child: ListTile(
-                    title: Text(snapshot.data![i].category, style: TextStyle(fontSize: 18),),
+                    //title: Text(snapshot.data![i].category, style: TextStyle(fontSize: 18),),
                     trailing: Wrap(
                       children: [
                         IconButton(
@@ -74,18 +76,18 @@ class _CategoryListState extends State<CategoryList> {
                         IconButton(
                           icon: Icon(Icons.delete),
                           onPressed: () {
-                            removeItem(snapshot.data![i].id);
+                            //removeItem(snapshot.data![i].id);
                             //function to remove items in the category as well
                           },
                         ),
                       ]
                     ),
-                    onTap: () => Navigator.pushNamed(context, ItemScreen.routeName,
-                    arguments: snapshot.data![i]),
+                    //onTap: () => Navigator.pushNamed(context, ItemScreen.routeName,
+                    //arguments: snapshot.data![i]),
                   ),
                 );
               },
-              itemCount: snapshot.data!.length
+              //itemCount: snapshot.data!.length
             ),
           );
         }
