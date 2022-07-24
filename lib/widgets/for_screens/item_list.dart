@@ -39,6 +39,15 @@ class _ItemListState extends State<ItemList> {
           );
         });
   }
+  void editScreen(category, id) {
+    List forEdit = [];
+    forEdit.add(category);
+    forEdit.add(id);
+    print(forEdit);
+    Navigator.of(context).pushReplacementNamed(
+        EditItemScreen.routeName,
+        arguments: forEdit);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -93,9 +102,7 @@ class _ItemListState extends State<ItemList> {
                           IconButton(
                             icon: Icon(Icons.edit),
                             onPressed: () =>
-                                Navigator.of(context).pushReplacementNamed(
-                                    EditItemScreen.routeName,
-                                    arguments: selectedCategory),
+                                editScreen(selectedCategory, i),
                           ),
                           IconButton(
                             icon: Icon(Icons.delete),

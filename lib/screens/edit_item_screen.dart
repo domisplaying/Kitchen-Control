@@ -14,30 +14,38 @@ class EditItemScreen extends StatelessWidget {
 
   String? id;
   String? item;
-  int? quantity;
   String? category;
+  int? quantity;
   bool? screenChange;
+
+  FirestoreService fsService = FirestoreService();
 
   bool saveForm(selectedItem) {
     bool isValid = form.currentState!.validate();
     if (isValid) {
       form.currentState!.save();
 
-      id = selectedItem.id;
-      category = selectedItem.category;
+      id = selectedItem[0].id;
+      category = selectedItem[0].category;
 
-      FirestoreService fsService = FirestoreService();
-      fsService.editItem(id, item, quantity, category);
+      selectedItem[0].itemNames[selectedItem[1]] = item;
+      selectedItem[0].itemQuantities[selectedItem[1]] = quantity;
+
+      fsService.addToCategory(
+          id,
+          category,
+          selectedItem[0].itemNames,
+          selectedItem[0].itemQuantities);
       return true;
-    }
-    else {
+    } else {
       return false;
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    Item selectedItem = ModalRoute.of(context)?.settings.arguments as Item;
+    List selectedItem = ModalRoute.of(context)?.settings.arguments as List;
+    print(selectedItem);
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -59,7 +67,7 @@ class EditItemScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.only(right: 50, left: 50),
                   child: TextFormField(
-                    initialValue: selectedItem.item,
+                    initialValue: selectedItem[0].itemNames[selectedItem[1]],
                     decoration: InputDecoration(
                       border: OutlineInputBorder(),
                       hintText: "Name of Item...",
@@ -73,14 +81,18 @@ class EditItemScreen extends StatelessWidget {
                       else
                         return null;
                     },
-                    onSaved: (value) { item = value; },
+                    onSaved: (value) {
+                      item = value;
+                    },
                   ),
                 ),
                 spacing_widget_20(),
                 Container(
                   padding: EdgeInsets.only(right: 50, left: 50),
                   child: TextFormField(
-                    initialValue: selectedItem.quantity.toString(),
+                    initialValue: selectedItem[0]
+                        .itemQuantities[selectedItem[1]]
+                        .toString(),
                     decoration: InputDecoration(
                       border: OutlineInputBorder(),
                       hintText: "Quantity of Item...",
@@ -96,7 +108,9 @@ class EditItemScreen extends StatelessWidget {
                       else
                         return null;
                     },
-                    onSaved: (value) { quantity = int.parse(value!); },
+                    onSaved: (value) {
+                      quantity = int.parse(value!);
+                    },
                   ),
                 ),
                 spacing_widget_20(),
@@ -113,20 +127,20 @@ class EditItemScreen extends StatelessWidget {
                         shape: StadiumBorder(),
                         minimumSize: Size(180, 50),
                         primary: Color(0XFF9FE2BF),
-                        onPrimary: Colors.black
-                    ),
+                        onPrimary: Colors.black),
                     onPressed: () {
                       screenChange = saveForm(selectedItem);
                       if (screenChange!) {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:
-                        Text("Item has been updated successfully!"),));
-                        Navigator.of(context).pushReplacementNamed(LayoutScreen.routeName);
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text("Item has been updated successfully!"),
+                        ));
+                        Navigator.of(context)
+                            .pushReplacementNamed(LayoutScreen.routeName);
                       }
                     },
-                    child: Text("Update", style:
-                    TextStyle(
-                        fontSize: 18
-                    ),
+                    child: Text(
+                      "Update",
+                      style: TextStyle(fontSize: 18),
                     ),
                   ),
                 ),

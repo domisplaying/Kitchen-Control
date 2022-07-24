@@ -64,6 +64,12 @@ class FirestoreService {
         .doc(id)
         .delete();
   }
+  getCategoriesItems(id) {
+    return FirebaseFirestore.instance
+        .collection("storage")
+        .where("id", isEqualTo: id)
+        .snapshots();
+  }
   addToCategory(id, category, itemNames, itemQuantities) {
     return FirebaseFirestore.instance
         .collection("storage")
