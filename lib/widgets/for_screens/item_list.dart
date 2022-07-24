@@ -26,8 +26,6 @@ class _ItemListState extends State<ItemList> {
             actions: [
               TextButton(onPressed: () {
                 setState(() {
-                  print(id);
-                  print(category.itemNames[id]);
                   category.itemNames.removeAt(id);
                   category.itemQuantities.removeAt(id);
                   fsService.addToCategory(category.id, category.category, category.itemNames, category.itemQuantities);
@@ -44,10 +42,7 @@ class _ItemListState extends State<ItemList> {
 
   @override
   Widget build(BuildContext context) {
-    Category selectedCategory = ModalRoute
-        .of(context)
-        ?.settings
-        .arguments as Category;
+    Category selectedCategory = ModalRoute.of(context)?.settings.arguments as Category;
     print(selectedCategory.category);
 
     return Column(
@@ -98,8 +93,9 @@ class _ItemListState extends State<ItemList> {
                           IconButton(
                             icon: Icon(Icons.edit),
                             onPressed: () =>
-                                print("Hello"
-                                ),
+                                Navigator.of(context).pushReplacementNamed(
+                                    EditItemScreen.routeName,
+                                    arguments: selectedCategory),
                           ),
                           IconButton(
                             icon: Icon(Icons.delete),

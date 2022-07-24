@@ -22,10 +22,12 @@ class AddItemScreen extends StatelessWidget {
     if (isValid) {
       form.currentState!.save();
 
-      category = selectedCategory.category;
+      selectedCategory.itemNames.add(item);
+      selectedCategory.itemQuantities.add(quantity);
 
       FirestoreService fsService = FirestoreService();
-      fsService.addItem(item, quantity, category);
+      fsService.addToCategory(selectedCategory.id, selectedCategory.category,
+          selectedCategory.itemNames, selectedCategory.itemQuantities);
       return true;
     }
     else {
@@ -35,7 +37,10 @@ class AddItemScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Category selectedCategory = ModalRoute.of(context)?.settings.arguments as Category;
+    Category selectedCategory = ModalRoute
+        .of(context)
+        ?.settings
+        .arguments as Category;
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -70,7 +75,9 @@ class AddItemScreen extends StatelessWidget {
                       else
                         return null;
                     },
-                    onSaved: (value) { item = value; },
+                    onSaved: (value) {
+                      item = value;
+                    },
                   ),
                 ),
                 spacing_widget_20(),
@@ -90,7 +97,9 @@ class AddItemScreen extends StatelessWidget {
                       else
                         return null;
                     },
-                    onSaved: (value) { quantity = int.parse(value!); },
+                    onSaved: (value) {
+                      quantity = int.parse(value!);
+                    },
                   ),
                 ),
                 spacing_widget_20(),
@@ -112,9 +121,11 @@ class AddItemScreen extends StatelessWidget {
                     onPressed: () {
                       screenChange = saveForm(selectedCategory);
                       if (screenChange!) {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:
-                        Text("Item has been added successfully!"),));
-                        Navigator.of(context).pushReplacementNamed(LayoutScreen.routeName);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content:
+                            Text("Item has been added successfully!"),));
+                        Navigator.of(context).pushReplacementNamed(
+                            LayoutScreen.routeName);
                       }
                     },
                     child: Text("Add", style:
