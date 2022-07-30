@@ -26,16 +26,11 @@ class EditItemScreen extends StatelessWidget {
       form.currentState!.save();
 
       id = selectedItem[0].id;
-      category = selectedItem[0].category;
 
       selectedItem[0].itemNames[selectedItem[1]] = item;
       selectedItem[0].itemQuantities[selectedItem[1]] = quantity;
 
-      fsService.addToCategory(
-          id,
-          category,
-          selectedItem[0].itemNames,
-          selectedItem[0].itemQuantities);
+      fsService.updateItem(id, selectedItem[0].itemNames, selectedItem[0].itemQuantities);
       return true;
     } else {
       return false;

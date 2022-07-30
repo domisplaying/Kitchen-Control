@@ -28,7 +28,7 @@ class _ItemListState extends State<ItemList> {
                 setState(() {
                   category.itemNames.removeAt(id);
                   category.itemQuantities.removeAt(id);
-                  fsService.addToCategory(category.id, category.category, category.itemNames, category.itemQuantities);
+                  fsService.updateItem(category.id, category.itemNames, category.itemQuantities);
                 });
                 Navigator.of(context).pop();
               }, child: Text('Yes')),
@@ -113,9 +113,7 @@ class _ItemListState extends State<ItemList> {
                         ]
                     ),
                     onTap: () =>
-                        Navigator.pushNamed(context, EditItemScreen.routeName,
-                          //arguments: snapshot.data![i]
-                        ),
+                        editScreen(selectedCategory, i)
                   ),
                 );
               },

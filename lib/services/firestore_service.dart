@@ -20,22 +20,13 @@ class FirestoreService {
     return FirebaseFirestore.instance
         .collection("storage")
         .doc(id)
-        .set({"category": category});
+        .update({"category": category});
   }
   removeCategory(id) {
     return FirebaseFirestore.instance
         .collection("storage")
         .doc(id)
         .delete();
-  }
-  removeCategoryItems(category) {
-    List ids = getItems(category) as List;
-    for(int i = 0; i < ids.length; i++) {
-      FirebaseFirestore.instance
-          .collection("items")
-          .doc(ids[i])
-          .delete();
-    }
   }
 
   Stream<List<Item>> getItems(String category) {
@@ -47,33 +38,18 @@ class FirestoreService {
         .map<Item>((doc) => Item.fromMap(doc.data(), doc.id))
         .toList());
   }
-  addItem(item, quantity, category) {
-    return FirebaseFirestore.instance
-        .collection("items")
-        .add({"item": item, "quantity": quantity, "category": category});
-  }
-  editItem(id, item, quantity, category) {
-    return FirebaseFirestore.instance
-        .collection("items")
-        .doc(id)
-        .set({"item": item, "quantity" : quantity, "category": category});
-  }
-  removeItem(id) {
-    return FirebaseFirestore.instance
-        .collection("items")
-        .doc(id)
-        .delete();
-  }
-  getCategoriesItems(id) {
-    return FirebaseFirestore.instance
-        .collection("storage")
-        .where("id", isEqualTo: id)
-        .snapshots();
-  }
+
   addToCategory(id, category, itemNames, itemQuantities) {
     return FirebaseFirestore.instance
         .collection("storage")
         .doc(id)
         .set({"category": category, "itemNames": itemNames, "itemQuantities": itemQuantities});
+  }
+
+  updateItem(id, itemNames, itemQuantities) {
+    return FirebaseFirestore.instance
+        .collection("storage")
+        .doc(id)
+        .update({"itemNames": itemNames, "itemQuantities": itemQuantities});
   }
 }
