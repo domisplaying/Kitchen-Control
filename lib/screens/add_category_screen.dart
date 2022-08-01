@@ -14,6 +14,7 @@ class AddCategoryScreen extends StatelessWidget {
   String? category;
   List itemNames = [];
   List itemQuantities = [];
+  List imageUrl = [];
   bool? screenChange;
 
   bool saveForm() {
@@ -23,7 +24,7 @@ class AddCategoryScreen extends StatelessWidget {
       print(category);
 
       FirestoreService fsService = FirestoreService();
-      fsService.addCategory(category, itemNames, itemQuantities);
+      fsService.addCategory(category, itemNames, itemQuantities, imageUrl);
       return true;
     }
     else {

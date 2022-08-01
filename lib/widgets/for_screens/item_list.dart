@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/category.dart';
-import 'package:kitchen_control/models/item.dart';
 import 'package:kitchen_control/screens/add_item_screen.dart';
 import 'package:kitchen_control/screens/edit_item_screen.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
@@ -28,7 +27,9 @@ class _ItemListState extends State<ItemList> {
                 setState(() {
                   category.itemNames.removeAt(id);
                   category.itemQuantities.removeAt(id);
-                  fsService.updateItem(category.id, category.itemNames, category.itemQuantities);
+                  category.imageUrl.removeAt(id);
+                  fsService.updateItem(category.id, category.itemNames,
+                      category.itemQuantities, category.imageUrl);
                 });
                 Navigator.of(context).pop();
               }, child: Text('Yes')),

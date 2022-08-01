@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kitchen_control/main.dart';
 import 'package:kitchen_control/screens/home_screen.dart';
 import 'package:kitchen_control/screens/search_screen.dart';
 import 'package:kitchen_control/screens/settings_screen.dart';
@@ -26,6 +27,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
         FocusScope.of(context).unfocus();
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Logout successfully!'),));
+        Navigator.of(context).pushReplacementNamed(MainScreen.routeName);
         }).catchError((error) {
         FocusScope.of(context).unfocus();
         String message = error.toString();
@@ -38,7 +40,8 @@ class _LayoutScreenState extends State<LayoutScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text(titles[selectedIndex]),
+        title: FittedBox(child: Text(authService.getCurentUser()!.email!),),
+        //title: Text(titles[selectedIndex]),
         actions: [
           IconButton(onPressed: () => logOut(), icon: Icon(Icons.logout))
         ],

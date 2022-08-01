@@ -1,5 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:kitchen_control/models/item.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
 import 'package:kitchen_control/widgets/closing/closing_add_edit.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
@@ -8,14 +10,26 @@ import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
 
 import 'layout_screen.dart';
 
-class EditItemScreen extends StatelessWidget {
+class EditItemScreen extends StatefulWidget {
   static String routeName = "/editItem";
+
+  @override
+  State<EditItemScreen> createState() => _EditItemScreenState();
+}
+
+class _EditItemScreenState extends State<EditItemScreen> {
   var form = GlobalKey<FormState>();
 
   String? id;
+
   String? item;
+
   String? category;
+
   int? quantity;
+
+  File? itemPhoto;
+
   bool? screenChange;
 
   FirestoreService fsService = FirestoreService();
@@ -29,18 +43,37 @@ class EditItemScreen extends StatelessWidget {
 
       selectedItem[0].itemNames[selectedItem[1]] = item;
       selectedItem[0].itemQuantities[selectedItem[1]] = quantity;
+      selectedItem[0].imageUrl[selectedItem[1]] = itemPhoto;
 
-      fsService.updateItem(id, selectedItem[0].itemNames, selectedItem[0].itemQuantities);
+      fsService.updateItem(id, selectedItem[0].itemNames,
+          selectedItem[0].itemQuantities, selectedItem[0].imageUrl);
       return true;
     } else {
       return false;
     }
   }
 
+  Future<void> pickImage(mode) {
+    ImageSource chosenSource =
+        mode == 0 ? ImageSource.camera : ImageSource.gallery;
+    return ImagePicker()
+        .pickImage(
+            source: chosenSource,
+            maxWidth: 600,
+            imageQuality: 50,
+            maxHeight: 150)
+        .then((imageFile) {
+      if (imageFile != null) {
+        setState(() {
+          itemPhoto = File(imageFile.path);
+        });
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     List selectedItem = ModalRoute.of(context)?.settings.arguments as List;
-    print(selectedItem);
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -107,6 +140,38 @@ class EditItemScreen extends StatelessWidget {
                       quantity = int.parse(value!);
                     },
                   ),
+                ),
+                spacing_widget_20(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.only(right: 50, left: 50),
+                      child: selectedItem[0].imageUrl[selectedItem[1]] != null
+                          ? FittedBox(
+                              fit: BoxFit.fill,
+                              child: Image.file(
+                                  selectedItem[0].imageUrl[selectedItem[1]]!))
+                          : Center(),
+                    ),
+                    Column(
+                      children: [
+                        Column(
+                          children: [
+                            TextButton.icon(
+                                icon: Icon(Icons.camera_alt),
+                                onPressed: () => pickImage(0),
+                                label: Text('Take Photo')),
+                            TextButton.icon(
+                                icon: Icon(Icons.image),
+                                onPressed: () => pickImage(1),
+                                label: Text('Add Image')),
+                          ],
+                        )
+                      ],
+                    )
+                  ],
                 ),
                 spacing_widget_20(),
                 Divider(
