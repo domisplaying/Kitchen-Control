@@ -1,11 +1,15 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kitchen_control/models/category.dart';
 import 'package:kitchen_control/models/item.dart';
+import 'package:kitchen_control/services/auth_service.dart';
 
 class FirestoreService {
+  AuthService authService = AuthService();
+
   Stream<List<Category>> getCategories() {
     return FirebaseFirestore.instance
         .collection("storage")
+        .where('email', isEqualTo: authService.getCurentUser()!.email)
         .snapshots()
         .map((snapshot) => snapshot.docs
         .map<Category>((doc) => Category.fromMap(doc.data(), doc.id))
@@ -14,7 +18,7 @@ class FirestoreService {
   addCategory(category, itemNames, itemQuantities) {
     return FirebaseFirestore.instance
         .collection("storage")
-        .add({"category": category, "itemNames": itemNames, "itemQuantities": itemQuantities});
+        .add({"email": authService.getCurentUser()!.email, "category": category, "itemNames": itemNames, "itemQuantities": itemQuantities});
   }
   editCategory(id, category) {
     return FirebaseFirestore.instance
