@@ -18,4 +18,7 @@ class AuthService{
   User? getCurentUser() {
     return FirebaseAuth.instance.currentUser;
   }
+  Future<void> forgotPassword(email) {
+    return FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+  }
 }

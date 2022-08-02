@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/main.dart';
+import 'package:kitchen_control/screens/forget_password_screen.dart';
 import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/services/auth_service.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
@@ -158,10 +159,16 @@ class _LoginScreenState extends State<LoginScreen> {
                 spacing_widget_20(),
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("   Forget password", style: TextStyle(
-                    fontSize: 15,
-                    color: Colors.black
-                  ),),
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.of(context).pushReplacementNamed(ForgetPasswordScreen.routeName);
+                    },
+                    child: Text("   Forget password", style: TextStyle(
+                      fontSize: 15,
+                      color: Colors.black
+                    ),
+                    ),
+                  ),
                 )
               ],
             )),
