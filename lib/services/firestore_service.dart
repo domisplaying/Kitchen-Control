@@ -63,4 +63,11 @@ class FirestoreService {
         .map<Household>((doc) => Household.fromMap(doc.data(), doc.id))
         .toList());
   }
+
+  removeUser(id, users) {
+    return FirebaseFirestore.instance
+        .collection("households")
+        .doc(id)
+        .update({"users": users});
+  }
 }

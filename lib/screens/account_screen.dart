@@ -6,12 +6,37 @@ import 'package:kitchen_control/services/firestore_service.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
 
-class AccountScreen extends StatelessWidget {
+class AccountScreen extends StatefulWidget {
   static String routeName = "/account";
+
+  @override
+  State<AccountScreen> createState() => _AccountScreenState();
+}
+
+class _AccountScreenState extends State<AccountScreen> {
   FirestoreService fsService = FirestoreService();
 
-  removeUser() {
-
+  removeUser(household, user) {
+    showDialog<Null>(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text('Confirmation'),
+            content: Text('Are you sure you want to delete?'),
+            actions: [
+              TextButton(onPressed: () {
+                setState(() {
+                  household[0].users.removeAt(user);
+                  fsService.removeUser(household[0].id, household[0].users);
+                });
+                Navigator.of(context).pop();
+              }, child: Text('Yes')),
+              TextButton(onPressed: () {
+                Navigator.of(context).pop();
+              }, child: Text('No')),
+            ],
+          );
+        });
   }
 
   @override
@@ -114,7 +139,7 @@ class AccountScreen extends StatelessWidget {
                                trailing: IconButton(
                                  icon: Icon(Icons.delete),
                                  onPressed: () {
-                                   removeUser();
+                                   removeUser(snapshot.data!, i);
                                    //function to remove items in the category as well
                                  },
                                ),
