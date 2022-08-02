@@ -49,7 +49,7 @@ class FirestoreService {
 
   createHousehold(name, users, password) {
     return FirebaseFirestore.instance
-        .collection("household")
+        .collection("households")
         .add({"name": name, "users": users, "password": password});
   }
 }
