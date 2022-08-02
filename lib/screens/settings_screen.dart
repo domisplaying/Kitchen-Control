@@ -35,7 +35,7 @@ class SettingsScreen extends StatelessWidget {
             elevation: 6,
             margin: EdgeInsets.all(10),
             child: ListTile(
-              title: Text("Account", style: TextStyle(fontSize: 18)),
+              title: Text("Share data", style: TextStyle(fontSize: 18)),
                 onTap: () => Navigator.pushNamed(context, AccountScreen.routeName)
             )
           )

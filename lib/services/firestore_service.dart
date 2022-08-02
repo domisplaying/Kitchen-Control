@@ -46,4 +46,10 @@ class FirestoreService {
         .doc(id)
         .update({"itemNames": itemNames, "itemQuantities": itemQuantities, "imageUrl": imageUrl});
   }
+
+  createHousehold(name, users, password) {
+    return FirebaseFirestore.instance
+        .collection("household")
+        .add({"name": name, "users": users, "password": password});
+  }
 }
