@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kitchen_control/models/category.dart';
+import 'package:kitchen_control/models/household.dart';
 import 'package:kitchen_control/services/auth_service.dart';
 
 class FirestoreService {
@@ -51,5 +52,15 @@ class FirestoreService {
     return FirebaseFirestore.instance
         .collection("households")
         .add({"name": name, "users": users, "password": password});
+  }
+
+  Stream<List<Household>> getUserHousehold() {
+    return FirebaseFirestore.instance
+        .collection("households")
+        .where('users', arrayContains: authService.getCurentUser()!.email)
+        .snapshots()
+        .map((snapshot) => snapshot.docs
+        .map<Household>((doc) => Household.fromMap(doc.data(), doc.id))
+        .toList());
   }
 }
