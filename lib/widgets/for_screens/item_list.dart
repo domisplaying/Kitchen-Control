@@ -95,6 +95,8 @@ class _ItemListState extends State<ItemList> {
                   elevation: 6,
                   margin: EdgeInsets.all(10),
                   child: ListTile(
+                    leading: Image.network(selectedCategory.imageUrl[i],
+                      height: 40),
                     title: Text(selectedCategory.itemNames[i] + " : " +
                         selectedCategory.itemQuantities[i].toString(),
                       style: TextStyle(fontSize: 18),),
