@@ -13,39 +13,46 @@ class FirestoreService {
         //.orderBy('dateAdded', descending: true)
         .snapshots()
         .map((snapshot) => snapshot.docs
-        .map<Category>((doc) => Category.fromMap(doc.data(), doc.id))
-        .toList());
+            .map<Category>((doc) => Category.fromMap(doc.data(), doc.id))
+            .toList());
   }
+
   addCategory(category, itemNames, itemQuantities, imageUrl) {
-    return FirebaseFirestore.instance
-        .collection("storage")
-        .add({"email": authService.getCurentUser()!.email, "category": category, "itemNames": itemNames,
-      "itemQuantities": itemQuantities, "imageUrl": imageUrl, "dateAdded": DateTime.now()});
+    return FirebaseFirestore.instance.collection("storage").add({
+      "email": authService.getCurentUser()!.email,
+      "category": category,
+      "itemNames": itemNames,
+      "itemQuantities": itemQuantities,
+      "imageUrl": imageUrl,
+      "dateAdded": DateTime.now()
+    });
   }
+
   editCategory(id, category) {
     return FirebaseFirestore.instance
         .collection("storage")
         .doc(id)
         .update({"category": category});
   }
+
   removeCategory(id) {
-    return FirebaseFirestore.instance
-        .collection("storage")
-        .doc(id)
-        .delete();
+    return FirebaseFirestore.instance.collection("storage").doc(id).delete();
   }
+
   addToCategory(id, category, itemNames, itemQuantities) {
-    return FirebaseFirestore.instance
-        .collection("storage")
-        .doc(id)
-        .set({"category": category, "itemNames": itemNames, "itemQuantities": itemQuantities});
+    return FirebaseFirestore.instance.collection("storage").doc(id).set({
+      "category": category,
+      "itemNames": itemNames,
+      "itemQuantities": itemQuantities
+    });
   }
 
   updateItem(id, itemNames, itemQuantities, imageUrl) {
-    return FirebaseFirestore.instance
-        .collection("storage")
-        .doc(id)
-        .update({"itemNames": itemNames, "itemQuantities": itemQuantities, "imageUrl": imageUrl});
+    return FirebaseFirestore.instance.collection("storage").doc(id).update({
+      "itemNames": itemNames,
+      "itemQuantities": itemQuantities,
+      "imageUrl": imageUrl
+    });
   }
 
   createHousehold(name, users, password) {
@@ -54,14 +61,31 @@ class FirestoreService {
         .add({"name": name, "users": users, "password": password});
   }
 
+  // Future<List<Household>> getAllHouseholds() async {
+  //   QuerySnapshot myData = await FirebaseFirestore.instance
+  //       .collection("households")
+  //       .get();
+  //   final allHouseholds = myData.docs.map((doc) => doc.data()).toList();
+  //   return allHouseholds;
+  // }
+
+  Stream<List<Household>> getAllHousehold() {
+    return FirebaseFirestore.instance
+        .collection("households")
+        .snapshots()
+        .map((snapshot) => snapshot.docs
+        .map<Household>((doc) => Household.fromMap(doc.data(), doc.id))
+        .toList());
+  }
+
   Stream<List<Household>> getUserHousehold() {
     return FirebaseFirestore.instance
         .collection("households")
         .where('users', arrayContains: authService.getCurentUser()!.email)
         .snapshots()
         .map((snapshot) => snapshot.docs
-        .map<Household>((doc) => Household.fromMap(doc.data(), doc.id))
-        .toList());
+            .map<Household>((doc) => Household.fromMap(doc.data(), doc.id))
+            .toList());
   }
 
   removeUser(id, users) {
@@ -70,4 +94,20 @@ class FirestoreService {
         .doc(id)
         .update({"users": users});
   }
+
+  checkHouseholdCredentials(name, password, allHouseholds) {
+    for (int i = 0; i < allHouseholds.length; i++) {
+      if (allHouseholds[i].name == name && allHouseholds[i].password == password) {
+        return allHouseholds[i];
+      }
+    }
+  }
+
+  joinHousehold(id, users) {
+    return FirebaseFirestore.instance
+        .collection("households")
+        .doc(id)
+        .update({"users": users});
+  }
+
 }

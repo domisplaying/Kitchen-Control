@@ -53,104 +53,110 @@ class _AccountScreenState extends State<AccountScreen> {
             return Center(child: CircularProgressIndicator());
           }
           else {
-            if (snapshot.data == null) {
-              return Column(
-                children: [
-                  spacing_widget_20(),
-                  Center(
-                    child: Icon(
-                      Icons.settings,
-                      color: Color(0xFF4169E1),
-                      size: 150,
+            if (snapshot.hasData && !snapshot.hasError) {
+              print("No Error?" + snapshot.data.toString());
+              if (snapshot.data!.isNotEmpty) {
+                return Column(
+                    children: [
+                      spacing_widget_20(),
+                      Center(
+                        child: Text(snapshot.data![0].name,
+                          style: TextStyle(fontSize: 25),),
+                      ),
+                      spacing_widget_50(),
+                      ListTileTheme(
+                        iconColor: Color(0xFF4169E1),
+                        textColor: Colors.black,
+                        tileColor: Color(0xFFCD7F32),
+                        style: ListTileStyle.list,
+                        dense: true,
+                        child: ListView.builder(
+                            shrinkWrap: true,
+                            itemBuilder: (ctx, i) {
+                              return Card(
+                                shape: RoundedRectangleBorder(
+                                  side: BorderSide(
+                                      color: Colors.black
+                                  ),
+                                ),
+                                elevation: 6,
+                                margin: EdgeInsets.all(10),
+                                child: ListTile(
+                                  title: Text(snapshot.data![0].users[i], style: TextStyle(fontSize: 18),),
+                                  trailing: IconButton(
+                                    icon: Icon(Icons.delete),
+                                    onPressed: () {
+                                      removeUser(snapshot.data!, i);
+                                      //function to remove items in the category as well
+                                    },
+                                  ),
+                                ),
+                              );
+                            },
+                            itemCount: snapshot.data![0].users.length
+                        ),
+                      ),
+                    ]
+                );
+              }
+              else {
+                return Column(
+                  children: [
+                    spacing_widget_20(),
+                    Center(
+                      child: Icon(
+                        Icons.settings,
+                        color: Color(0xFF4169E1),
+                        size: 150,
+                      ),
                     ),
-                  ),
-                  spacing_widget_50(),
-                  ListTileTheme(
-                      iconColor: Color(0xFF4169E1),
-                      textColor: Colors.black,
-                      tileColor: Color(0xFFCD7F32),
-                      style: ListTileStyle.list,
-                      dense: true,
-                      child: Card(
-                          shape: RoundedRectangleBorder(
-                            side: BorderSide(
-                                color: Colors.black
+                    spacing_widget_50(),
+                    ListTileTheme(
+                        iconColor: Color(0xFF4169E1),
+                        textColor: Colors.black,
+                        tileColor: Color(0xFFCD7F32),
+                        style: ListTileStyle.list,
+                        dense: true,
+                        child: Card(
+                            shape: RoundedRectangleBorder(
+                              side: BorderSide(
+                                  color: Colors.black
+                              ),
                             ),
-                          ),
-                          elevation: 6,
-                          margin: EdgeInsets.all(10),
-                          child: ListTile(
-                              title: Text("Create a household", style: TextStyle(fontSize: 18)),
-                              onTap: () => Navigator.pushNamed(context, CreateHouseholdScreen.routeName)
-                          )
-                      )
-                  ),
-                  ListTileTheme(
-                      iconColor: Color(0xFF4169E1),
-                      textColor: Colors.black,
-                      tileColor: Color(0xFFCD7F32),
-                      style: ListTileStyle.list,
-                      dense: true,
-                      child: Card(
-                          shape: RoundedRectangleBorder(
-                            side: BorderSide(
-                                color: Colors.black
+                            elevation: 6,
+                            margin: EdgeInsets.all(10),
+                            child: ListTile(
+                                title: Text("Create a household", style: TextStyle(fontSize: 18)),
+                                onTap: () => Navigator.pushNamed(context, CreateHouseholdScreen.routeName)
+                            )
+                        )
+                    ),
+                    ListTileTheme(
+                        iconColor: Color(0xFF4169E1),
+                        textColor: Colors.black,
+                        tileColor: Color(0xFFCD7F32),
+                        style: ListTileStyle.list,
+                        dense: true,
+                        child: Card(
+                            shape: RoundedRectangleBorder(
+                              side: BorderSide(
+                                  color: Colors.black
+                              ),
                             ),
-                          ),
-                          elevation: 6,
-                          margin: EdgeInsets.all(10),
-                          child: ListTile(
-                              title: Text("Join a household", style: TextStyle(fontSize: 18)),
-                              onTap: () => Navigator.pushNamed(context, JoinHouseholdScreen.routeName)
-                          )
-                      )
-                  ),
-                ],
-              );
+                            elevation: 6,
+                            margin: EdgeInsets.all(10),
+                            child: ListTile(
+                                title: Text("Join a household", style: TextStyle(fontSize: 18)),
+                                onTap: () => Navigator.pushNamed(context, JoinHouseholdScreen.routeName)
+                            )
+                        )
+                    ),
+                  ],
+                );
+              }
             }
-            else {
-               return Column(
-                 children: [
-                   spacing_widget_20(),
-                   Center(
-                     child: Text(snapshot.data![0].name,
-                       style: TextStyle(fontSize: 25),),
-                   ),
-                   spacing_widget_50(),
-                   ListTileTheme(
-                     iconColor: Color(0xFF4169E1),
-                     textColor: Colors.black,
-                     tileColor: Color(0xFFCD7F32),
-                     style: ListTileStyle.list,
-                     dense: true,
-                     child: ListView.builder(
-                         shrinkWrap: true,
-                         itemBuilder: (ctx, i) {
-                           return Card(
-                             shape: RoundedRectangleBorder(
-                               side: BorderSide(
-                                   color: Colors.black
-                               ),
-                             ),
-                             elevation: 6,
-                             margin: EdgeInsets.all(10),
-                             child: ListTile(
-                               title: Text(snapshot.data![0].users[i], style: TextStyle(fontSize: 18),),
-                               trailing: IconButton(
-                                 icon: Icon(Icons.delete),
-                                 onPressed: () {
-                                   removeUser(snapshot.data!, i);
-                                   //function to remove items in the category as well
-                                 },
-                               ),
-                             ),
-                           );
-                         },
-                         itemCount: snapshot.data![0].users.length
-                     ),
-                   ),
-                 ]
-               );
+            else { //add this as streambuilder cannot potentially give a null value
+              return Container();
             }
           }
         },
