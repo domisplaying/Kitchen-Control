@@ -62,41 +62,6 @@ class _JoinHouseholdScreenState extends State<JoinHouseholdScreen> {
     }
   }
 
-  // Future<void> getAllHouseholds() async {
-  //   QuerySnapshot querySnapshot = await FirebaseFirestore.instance.collection("households").get();
-  //
-  //   final allData = querySnapshot.docs.map((doc) => doc.data()).toList();
-  //
-  //   //final allData = querySnapshot.docs.map<Household>((doc) => Household.fromMap(doc.data(), doc.id)).toList();
-  //
-  //   allHouseholds = allData;
-  // }
-
-  // getAllHouseholds() {
-  //   final allData = FirebaseFirestore.instance.collection("households").snapshots()
-  //       .map((snapshot) => snapshot.docs
-  //       .map<Household>((doc) => Household.fromMap(doc.data(), doc.id))
-  //       .toList());
-  //
-  //   allHouseholds = allData as List<Household>;
-  // }
-
-  // getAllHouseholds() {
-  //   FirebaseFirestore.instance.collection("households").get().then((snapshot) => {
-  //     snapshot.docs.forEach((doc) => {
-  //       print(doc.data()),
-  //       allHouseholds.add(doc.data())
-  //     })
-  //   });
-  // }
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //
-  //   getAllHouseholds();
-  // }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(

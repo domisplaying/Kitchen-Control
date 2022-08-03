@@ -7,6 +7,10 @@ class FirestoreService {
   AuthService authService = AuthService();
 
   Stream<List<Category>> getCategories() {
+    String? user = authService.getCurentUser()!.email;
+    if (user == null) {
+
+    }
     return FirebaseFirestore.instance
         .collection("storage")
         .where('email', isEqualTo: authService.getCurentUser()!.email)
@@ -16,6 +20,28 @@ class FirestoreService {
             .map<Category>((doc) => Category.fromMap(doc.data(), doc.id))
             .toList());
   }
+
+  Stream<List<Category>> getCategories2(user) {
+    return FirebaseFirestore.instance
+        .collection("storage")
+        .where('email', isEqualTo: user)
+    //.orderBy('dateAdded', descending: true)
+        .snapshots()
+        .map((snapshot) => snapshot.docs
+        .map<Category>((doc) => Category.fromMap(doc.data(), doc.id))
+        .toList());
+  }
+
+  Stream<List<Household>> getHouseholdMembers() {
+    return FirebaseFirestore.instance
+        .collection("households")
+        .where("users", arrayContains: authService.getCurentUser()!.email)
+        .snapshots()
+        .map((snapshot) => snapshot.docs
+        .map<Household>((doc) => Household.fromMap(doc.data(), doc.id))
+        .toList());
+  }
+
 
   addCategory(category, itemNames, itemQuantities, imageUrl) {
     return FirebaseFirestore.instance.collection("storage").add({
@@ -61,14 +87,6 @@ class FirestoreService {
         .add({"name": name, "users": users, "password": password});
   }
 
-  // Future<List<Household>> getAllHouseholds() async {
-  //   QuerySnapshot myData = await FirebaseFirestore.instance
-  //       .collection("households")
-  //       .get();
-  //   final allHouseholds = myData.docs.map((doc) => doc.data()).toList();
-  //   return allHouseholds;
-  // }
-
   Stream<List<Household>> getAllHousehold() {
     return FirebaseFirestore.instance
         .collection("households")
@@ -109,5 +127,4 @@ class FirestoreService {
         .doc(id)
         .update({"users": users});
   }
-
 }
