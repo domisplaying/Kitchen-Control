@@ -49,6 +49,66 @@ class _CategoryListState extends State<CategoryList> {
           print("Household members: " + snapshotMembers.data![0].users[0].toString());
           if (snapshotMembers.hasData && !snapshotMembers.hasError) {
             if (snapshotMembers.data!.isNotEmpty) {
+              return ListView.builder(
+                shrinkWrap: true,
+                itemCount: snapshotMembers.data![0].users.length,
+                itemBuilder: (context, i) {
+                  return StreamBuilder<List<Category>>(
+                      stream: fsService.getCategories2(snapshotMembers.data![0].users[i]),
+                      builder: (context, snapshot2) {
+                        if (snapshot2.connectionState == ConnectionState.waiting) {
+                          return Center(child: CircularProgressIndicator());
+                        }
+                        else {
+                          print("snapshot 2: " + snapshot2.data![0].category.toString());
+                          return ListTileTheme(
+                            iconColor: Color(0xFF4169E1),
+                            textColor: Colors.black,
+                            tileColor: Color(0xFFCD7F32),
+                            style: ListTileStyle.list,
+                            dense: true,
+                            child: ListView.builder(
+                                shrinkWrap: true,
+                                itemBuilder: (ctx, i) {
+                                  return Card(
+                                    shape: RoundedRectangleBorder(
+                                      side: BorderSide(
+                                          color: Colors.black
+                                      ),
+                                    ),
+                                    elevation: 6,
+                                    margin: EdgeInsets.all(10),
+                                    child: ListTile(
+                                      title: Text(snapshot2.data![i].category, style: TextStyle(fontSize: 18),),
+                                      trailing: Wrap(
+                                          children: [
+                                            IconButton(
+                                              icon: Icon(Icons.edit),
+                                              onPressed: () =>
+                                                  Navigator.pushNamed(context, EditCategoryScreen.routeName,
+                                                      arguments: snapshot2.data![i]),
+                                            ),
+                                            IconButton(
+                                              icon: Icon(Icons.delete),
+                                              onPressed: () {
+                                                removeItem(snapshot2.data![i].id);
+                                                //function to remove items in the category as well
+                                              },
+                                            ),
+                                          ]
+                                      ),
+                                      onTap: () => Navigator.pushNamed(context, ItemScreen.routeName,
+                                          arguments: snapshot2.data![i]),
+                                    ),
+                                  );
+                                },
+                                itemCount: snapshot2.data!.length
+                            ),
+                          );
+                        }
+                      }
+                  );
+                });
               for (int i = 0; i < snapshotMembers.data![0].users.length; i++) {
                 return StreamBuilder<List<Category>>(
                   stream: fsService.getCategories2(snapshotMembers.data![0].users[0]),
