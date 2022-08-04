@@ -28,8 +28,6 @@ class _EditItemScreenState extends State<EditItemScreen> {
 
   int? quantity;
 
-  File? itemPhoto;
-
   bool? screenChange;
 
   FirestoreService fsService = FirestoreService();
@@ -43,7 +41,6 @@ class _EditItemScreenState extends State<EditItemScreen> {
 
       selectedItem[0].itemNames[selectedItem[1]] = item;
       selectedItem[0].itemQuantities[selectedItem[1]] = quantity;
-      selectedItem[0].imageUrl[selectedItem[1]] = itemPhoto;
 
       fsService.updateItem(id, selectedItem[0].itemNames,
           selectedItem[0].itemQuantities, selectedItem[0].imageUrl);
@@ -51,24 +48,6 @@ class _EditItemScreenState extends State<EditItemScreen> {
     } else {
       return false;
     }
-  }
-
-  Future<void> pickImage(mode) {
-    ImageSource chosenSource =
-        mode == 0 ? ImageSource.camera : ImageSource.gallery;
-    return ImagePicker()
-        .pickImage(
-            source: chosenSource,
-            maxWidth: 600,
-            imageQuality: 50,
-            maxHeight: 150)
-        .then((imageFile) {
-      if (imageFile != null) {
-        setState(() {
-          itemPhoto = File(imageFile.path);
-        });
-      }
-    });
   }
 
   @override
@@ -140,38 +119,6 @@ class _EditItemScreenState extends State<EditItemScreen> {
                       quantity = int.parse(value!);
                     },
                   ),
-                ),
-                spacing_widget_20(),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.only(right: 50, left: 50),
-                      child: selectedItem[0].imageUrl[selectedItem[1]] != null
-                          ? FittedBox(
-                              fit: BoxFit.fill,
-                              child: Image.file(
-                                  selectedItem[0].imageUrl[selectedItem[1]]!))
-                          : Center(),
-                    ),
-                    Column(
-                      children: [
-                        Column(
-                          children: [
-                            TextButton.icon(
-                                icon: Icon(Icons.camera_alt),
-                                onPressed: () => pickImage(0),
-                                label: Text('Take Photo')),
-                            TextButton.icon(
-                                icon: Icon(Icons.image),
-                                onPressed: () => pickImage(1),
-                                label: Text('Add Image')),
-                          ],
-                        )
-                      ],
-                    )
-                  ],
                 ),
                 spacing_widget_20(),
                 Divider(
