@@ -6,6 +6,7 @@ import 'package:kitchen_control/screens/add_category_screen.dart';
 import 'package:kitchen_control/screens/add_item_screen.dart';
 import 'package:kitchen_control/screens/create_household_screen.dart';
 import 'package:kitchen_control/screens/edit_category_screen.dart';
+import 'package:kitchen_control/screens/edit_household_screen.dart';
 import 'package:kitchen_control/screens/edit_item_screen.dart';
 import 'package:kitchen_control/screens/forget_password_screen.dart';
 import 'package:kitchen_control/screens/general_settings_screen.dart';
@@ -130,6 +131,9 @@ class _MyAppState extends State<MyApp> {
               },
               JoinHouseholdScreen.routeName: (_) {
                 return JoinHouseholdScreen();
+              },
+              EditHouseholdScreen.routeName: (_) {
+                return EditHouseholdScreen();
               }
             },
           );

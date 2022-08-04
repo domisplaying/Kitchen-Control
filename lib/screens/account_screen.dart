@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/household.dart';
 import 'package:kitchen_control/screens/create_household_screen.dart';
+import 'package:kitchen_control/screens/edit_household_screen.dart';
 import 'package:kitchen_control/screens/join_household_screen.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
@@ -59,9 +60,20 @@ class _AccountScreenState extends State<AccountScreen> {
                 return Column(
                     children: [
                       spacing_widget_20(),
-                      Center(
-                        child: Text(snapshot.data![0].name,
-                          style: TextStyle(fontSize: 25),),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(snapshot.data![0].name,
+                            style: TextStyle(fontSize: 25),),
+                          IconButton(
+                              onPressed: () {
+                                Navigator.pushNamed(
+                                context, EditHouseholdScreen.routeName,
+                                arguments: snapshot.data![0]);
+                          },
+                              icon: Icon(Icons.edit)
+                          )
+                        ],
                       ),
                       spacing_widget_50(),
                       ListTileTheme(

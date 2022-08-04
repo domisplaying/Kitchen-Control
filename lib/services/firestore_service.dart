@@ -112,4 +112,11 @@ class FirestoreService {
         .doc(id)
         .update({"users": users});
   }
+  
+  editHousehold(id, name, password) {
+    FirebaseFirestore.instance
+        .collection("households")
+        .doc(id)
+        .update({"name": name, "password": password});
+  }
 }
