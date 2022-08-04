@@ -15,7 +15,7 @@ class AuthService{
   logOut() {
     return FirebaseAuth.instance.signOut();
   }
-  User? getCurrentUser() {
+  User? getCurentUser() {
     return FirebaseAuth.instance.currentUser;
   }
   Future<void> forgotPassword(email) {
