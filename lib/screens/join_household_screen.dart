@@ -50,7 +50,7 @@ class _JoinHouseholdScreenState extends State<JoinHouseholdScreen> {
       if (household != null) {
         AuthService authService = AuthService();
 
-        household.users.add(authService.getCurentUser()!.email);
+        household.users.add(authService.getCurrentUser()!.email);
         fsService.joinHousehold(household.id, household.users);
 
         Navigator.of(context).pushReplacementNamed(AccountScreen.routeName);

@@ -40,7 +40,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: FittedBox(child: Text(authService.getCurentUser()!.email!),),
+        title: FittedBox(child: Text(authService.getCurrentUser()!.email!),),
         //title: Text(titles[selectedIndex]),
         actions: [
           IconButton(onPressed: () => logOut(), icon: Icon(Icons.logout))

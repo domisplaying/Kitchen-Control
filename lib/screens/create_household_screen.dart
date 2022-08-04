@@ -34,7 +34,7 @@ class _CreateHouseholdScreenState extends State<CreateHouseholdScreen> {
 
       FirestoreService fsService = FirestoreService();
       AuthService authService = AuthService();
-      users.add(authService.getCurentUser()!.email);
+      users.add(authService.getCurrentUser()!.email);
       fsService.createHousehold(name, users, password);
       return true;
     }
