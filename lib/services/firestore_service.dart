@@ -92,10 +92,18 @@ class FirestoreService {
   }
 
   removeUser(id, users) {
-    return FirebaseFirestore.instance
-        .collection("households")
-        .doc(id)
-        .update({"users": users});
+    if (users.length == 0) {
+      return FirebaseFirestore.instance
+          .collection("households")
+          .doc(id)
+          .delete();
+    }
+    else {
+      return FirebaseFirestore.instance
+          .collection("households")
+          .doc(id)
+          .update({"users": users});
+    }
   }
 
   checkHouseholdCredentials(name, password, allHouseholds) {

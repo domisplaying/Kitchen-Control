@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/screens/account_screen.dart';
+import 'package:kitchen_control/screens/layout_screen.dart';
 import 'package:kitchen_control/services/auth_service.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
 import 'package:kitchen_control/widgets/closing/closing_add_edit.dart';
@@ -127,7 +128,7 @@ class _CreateHouseholdScreenState extends State<CreateHouseholdScreen> {
                       if (screenChange!) {
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:
                         Text("Household has been created successfully!"),));
-                        Navigator.of(context).pushReplacementNamed(AccountScreen.routeName);
+                        Navigator.of(context).pushReplacementNamed(LayoutScreen.routeName);
                       }
                     },
                     child: Text("Create", style:
