@@ -6,18 +6,7 @@ import 'package:kitchen_control/services/auth_service.dart';
 class FirestoreService {
   AuthService authService = AuthService();
 
-  Stream<List<Category>> getCategories() {
-    return FirebaseFirestore.instance
-        .collection("storage")
-        .where('email', isEqualTo: authService.getCurrentUser()!.email)
-        //.orderBy('dateAdded', descending: true)
-        .snapshots()
-        .map((snapshot) => snapshot.docs
-        .map<Category>((doc) => Category.fromMap(doc.data(), doc.id))
-        .toList());
-  }
-
-  Stream<List<Category>> getCategories2(user) {
+  Stream<List<Category>> getCategories(user) {
     return FirebaseFirestore.instance
         .collection("storage")
         .where('email', isEqualTo: user)

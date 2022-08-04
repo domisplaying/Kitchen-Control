@@ -14,6 +14,7 @@ class CategoryList extends StatefulWidget {
 
 class _CategoryListState extends State<CategoryList> {
   FirestoreService fsService = FirestoreService();
+  AuthService authService = AuthService();
 
   void removeItem(String id) {
     showDialog<Null>(
@@ -43,7 +44,7 @@ class _CategoryListState extends State<CategoryList> {
       stream: fsService.getHouseholdMembers(),
       builder: (context, snapshotMembers) {
         return StreamBuilder<List<Category>>(
-          stream: fsService.getCategories(),
+          stream: fsService.getCategories(authService.getCurrentUser()!.email),
           builder: (context, snapshot) {
             print("Here?: " + snapshot.data.toString());
             if (snapshotMembers.connectionState == ConnectionState.waiting ||
@@ -58,7 +59,7 @@ class _CategoryListState extends State<CategoryList> {
                       itemCount: snapshotMembers.data![0].users.length,
                       itemBuilder: (context, i) {
                         return StreamBuilder<List<Category>>(
-                            stream: fsService.getCategories2(snapshotMembers.data![0].users[i]),
+                            stream: fsService.getCategories(snapshotMembers.data![0].users[i]),
                             builder: (context, snapshot2) {
                               if (snapshot2.connectionState == ConnectionState.waiting) {
                                 return Center(child: CircularProgressIndicator());
