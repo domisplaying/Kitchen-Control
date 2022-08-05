@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/recipes.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class RecipeScreen extends StatelessWidget {
   static String routeName = "/recipe";
@@ -18,51 +17,44 @@ class RecipeScreen extends StatelessWidget {
       ),
       body: Container(
         padding: EdgeInsets.all(50),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Image.network(
-                selectedRecipe.image.toString(),
-                height: 200,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Image.network(
+                  selectedRecipe.image.toString(),
+                  height: 200,
+                ),
               ),
-            ),
-            spacing_widget_20(),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text("Ingredients", style: TextStyle(fontSize: 25),)),
-            spacing_widget_20(),
-            Divider(
-              thickness: 10,
-              color: Color(0xFFCD7F32),
-            ),
-            spacing_widget_20(),
-            ListView.builder(
-              shrinkWrap: true,
-              itemCount: ingredients.length,
-              itemBuilder: (context, i) {
-                return Text((i + 1).toString() + ". " + ingredients[i].toString(), style: TextStyle(fontSize: 20));
-              }
-            ),
-            spacing_widget_10(),
-            InkWell(
-              onTap: () async {
-                print(selectedRecipe.url.toString());
-                if(await canLaunch(selectedRecipe.url.toString())) {
-                  await launch(selectedRecipe.url.toString());
+              spacing_widget_20(),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text("Ingredients", style: TextStyle(fontSize: 25),)),
+              spacing_widget_20(),
+              Divider(
+                thickness: 10,
+                color: Color(0xFFCD7F32),
+              ),
+              spacing_widget_20(),
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: ingredients.length,
+                itemBuilder: (context, i) {
+                  return Text((i + 1).toString() + ". " + ingredients[i].toString(), style: TextStyle(fontSize: 20));
                 }
-                else {
-                  print("Error");
-                }
-                },
-              child: Text("More Information", style: TextStyle(fontSize: 20),)
-            ),
-            spacing_widget_20(),
-            Divider(
-              thickness: 10,
-              color: Color(0xFFCD7F32),
-            ),
-          ],
+              ),
+              spacing_widget_10(),
+              Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text("Steps", style: TextStyle(fontSize: 25),)),
+              spacing_widget_20(),
+              Divider(
+                thickness: 10,
+                color: Color(0xFFCD7F32),
+              ),
+            ],
+          ),
         ),
       )
     );
