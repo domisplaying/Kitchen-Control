@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/recipes.dart';
+import 'package:kitchen_control/screens/web_page_screen.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 
@@ -50,9 +51,14 @@ class RecipeScreen extends StatelessWidget {
                 }
               ),
               spacing_widget_10(),
-              Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text("Steps", style: TextStyle(fontSize: 25),)),
+              InkWell(
+                child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text("Steps", style: TextStyle(fontSize: 25),)),
+                onTap: () {
+                  Navigator.pushNamed(context, WebPageScreen.routeName, arguments: selectedRecipe.url);
+                },
+              ),
               spacing_widget_20(),
               Divider(
                 thickness: 10,
