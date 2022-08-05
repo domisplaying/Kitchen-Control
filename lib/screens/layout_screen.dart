@@ -16,7 +16,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
   int selectedIndex = 0;
 
   final screens = [HomeScreen(), SearchScreen(), SettingsScreen()];
-  final titles = ["My Kitchen", "Search Recipes", "Settings"];
+  final titles = ["My Kitchen", "Search Food", "Settings"];
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: FittedBox(child: Text(authService.getCurrentUser()!.email!),),
+        title: FittedBox(child: Text(titles[selectedIndex],)),
         //title: Text(titles[selectedIndex]),
         actions: [
           IconButton(onPressed: () => logOut(), icon: Icon(Icons.logout))

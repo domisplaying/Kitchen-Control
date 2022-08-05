@@ -51,7 +51,7 @@ class _SearchScreenState extends State<SearchScreen> {
             TextField(
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
-                hintText: "Search recipies..."
+                hintText: "Search food..."
               ),
               keyboardType: TextInputType.text,
             ),
