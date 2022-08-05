@@ -3,6 +3,7 @@ import 'package:kitchen_control/models/household.dart';
 import 'package:kitchen_control/screens/account_screen.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
 import 'package:kitchen_control/widgets/closing/closing_add_edit.dart';
+import 'package:kitchen_control/widgets/closing/closing_edit_household.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_50.dart';
@@ -48,7 +49,7 @@ class EditHouseholdScreen extends StatelessWidget {
             child: Column(
               children: [
                 spacing_widget_10(),
-                ClosingAddEdit(),
+                ClosingEditHousehold(),
                 Center(
                   child: Image.asset("images/painting_logo.PNG"),
                 ),

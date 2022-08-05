@@ -37,20 +37,11 @@ class RecipeScreen extends StatelessWidget {
                 color: Color(0xFFCD7F32),
               ),
               spacing_widget_20(),
-              GridView.builder(
-                physics: ScrollPhysics(),
+              ListView.builder(
                 shrinkWrap: true,
-                primary: true,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 1, //number of items displayed in one row
-                  mainAxisSpacing: 0
-                ),
                 itemCount: ingredients.length,
-                itemBuilder: (ctx, i) {
-                  return InkWell(
-                    child: Text(ingredients[i].toString(), style: TextStyle(fontSize: 20),),
-                      //spacing_widget_10(),
-                  );
+                itemBuilder: (context, i) {
+                  return Text((i + 1).toString() + ". " + ingredients[i].toString(), style: TextStyle(fontSize: 20));
                 }
               ),
               spacing_widget_10(),
