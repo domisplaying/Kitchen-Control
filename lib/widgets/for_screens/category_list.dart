@@ -51,8 +51,6 @@ class _CategoryListState extends State<CategoryList> {
         builder: (context, snapshotMembers) {
           if (snapshotMembers.hasData && !snapshotMembers.hasError) {
             if (snapshotMembers.data!.isNotEmpty) {
-              print("A1");
-              print(snapshotMembers);
               return Column(
                 children: [
                 Center(
@@ -83,11 +81,8 @@ class _CategoryListState extends State<CategoryList> {
                                 ConnectionState.waiting) {
                               return Center(child: CircularProgressIndicator());
                             } else {
-                              print("A2");
                                 if (snapshot2.hasData && !snapshot2.hasError) {
                                   if (snapshot2.data!.isNotEmpty) {
-                                    print("snapshot 2: " +
-                                        snapshot2.data![0].category.toString());
                                     return ListTileTheme(
                                       iconColor: Color(0xFF4169E1),
                                       textColor: Colors.black,
