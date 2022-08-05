@@ -17,7 +17,6 @@ import 'package:kitchen_control/screens/login_screen.dart';
 import 'package:kitchen_control/screens/recipe_screen.dart';
 import 'package:kitchen_control/screens/set_timer_screen.dart';
 import 'package:kitchen_control/screens/signup_screen.dart';
-import 'package:kitchen_control/screens/web_page_screen.dart';
 import 'package:kitchen_control/services/auth_service.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_100.dart';
@@ -135,9 +134,6 @@ class _MyAppState extends State<MyApp> {
               },
               EditHouseholdScreen.routeName: (_) {
                 return EditHouseholdScreen();
-              },
-              WebPageScreen.routeName: (_) {
-                return WebPageScreen();
               }
             },
           );
