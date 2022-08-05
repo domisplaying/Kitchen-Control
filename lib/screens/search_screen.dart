@@ -47,6 +47,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            spacing_widget_20(),
             TextField(
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
@@ -55,38 +56,32 @@ class _SearchScreenState extends State<SearchScreen> {
               keyboardType: TextInputType.text,
             ),
             spacing_widget_20(),
-            GridView.builder(
+            ListView.builder(
               physics: ScrollPhysics(),
-              shrinkWrap: true,
               primary: true,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 1, //number of items displayed in one row
-                mainAxisSpacing: 15
-            ),
+              shrinkWrap: true,
               itemCount: list.length,
               itemBuilder: (context, i) {
-              return InkWell(
-                onTap: () => Navigator.pushNamed(context, RecipeScreen.routeName,
-                  arguments: list[i]),
-                child: Column(
-                  children: [
-                    Divider(
-                      thickness: 10,
-                      color: Color(0xFFCD7F32),
-                    ),
-                    spacing_widget_20(),
-                    Center(
-                      child: Text(list[i].label.toString(), style: TextStyle(fontSize: 20),),
-                    ),
-                    spacing_widget_10(),
-                    Image.network(
-                      list[i].image.toString(),
-                      height: 250,
-                    ),
-                  ],
-                )
-              );
-              },
+                return Container(
+                  margin: EdgeInsets.only(top: 20),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.black),
+                    color: Color(0xFF8FC1FF)),
+                  child: Column(
+                    children: [
+                      spacing_widget_10(),
+                      Center(child: Text(list[i].label.toString(), style: TextStyle(fontSize: 20),),),
+                      spacing_widget_10(),
+                      InkWell(
+                        child: Image.network(list[i].image.toString(), height: 250,),
+                        onTap: () => Navigator.pushNamed(context, RecipeScreen.routeName,
+                                 arguments: list[i]),
+                      ),
+                      spacing_widget_20(),
+                    ],
+                  ),
+                );
+              }
             )
           ],
         ),

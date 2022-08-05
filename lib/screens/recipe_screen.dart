@@ -41,7 +41,12 @@ class RecipeScreen extends StatelessWidget {
                 shrinkWrap: true,
                 itemCount: ingredients.length,
                 itemBuilder: (context, i) {
-                  return Text((i + 1).toString() + ". " + ingredients[i].toString(), style: TextStyle(fontSize: 20));
+                  return Column(
+                    children: [
+                      Text((i + 1).toString() + ". " + ingredients[i].toString(), style: TextStyle(fontSize: 20)),
+                      spacing_widget_10()
+                    ],
+                  );
                 }
               ),
               spacing_widget_10(),
