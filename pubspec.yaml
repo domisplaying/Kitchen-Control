@@ -45,6 +45,7 @@ dependencies:
   image_picker: ^0.8.4+9
   path: 1.8.0
   flutter_launcher_icons: ^0.9.2
+  flutter_native_splash: ^2.1.2+1
 
 flutter_icons:
   android: true
@@ -52,6 +53,12 @@ flutter_icons:
   image_path: "images/painting_logo.PNG"
   adaptive_icon_background: "#000000"
   adaptive_icon_foreground: "images/painting_logo.PNG"
+
+flutter_native_splash:
+  android: true
+  ios: false
+  image: "images/splash_screen.PNG"
+  color: "#000000"
 
 dev_dependencies:
   flutter_test:
