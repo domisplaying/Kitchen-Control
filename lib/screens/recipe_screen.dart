@@ -50,14 +50,6 @@ class RecipeScreen extends StatelessWidget {
                 }
               ),
               spacing_widget_10(),
-              Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text("Steps", style: TextStyle(fontSize: 25),)),
-              spacing_widget_20(),
-              Divider(
-                thickness: 10,
-                color: Color(0xFFCD7F32),
-              ),
             ],
           ),
         ),

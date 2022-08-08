@@ -48,13 +48,6 @@ class _SearchScreenState extends State<SearchScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             spacing_widget_20(),
-            TextField(
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Search food..."
-              ),
-              keyboardType: TextInputType.text,
-            ),
             spacing_widget_20(),
             ListView.builder(
               physics: ScrollPhysics(),
