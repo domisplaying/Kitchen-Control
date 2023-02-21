@@ -2,7 +2,7 @@
 
 A mobile application that allows users to keep track of their items in their refrigerators
 
-## Motivation
+## Context
 
 Project for my MBAP (Mobile App Development) school subject submission which is about using flutter
 
