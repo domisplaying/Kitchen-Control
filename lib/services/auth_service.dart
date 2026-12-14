@@ -1,24 +1,54 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:async';
 
-class AuthService{
-  Future<UserCredential> register(email, password) {
-    return FirebaseAuth.instance.createUserWithEmailAndPassword(email: email,
-        password: password);
+class DemoUser {
+  final String email;
+  DemoUser({required this.email});
+}
+
+class AuthService {
+  static DemoUser? _currentUser = DemoUser(email: 'demo@kitchencontrol.app');
+  static final Map<String, String> _accounts = {
+    'demo@kitchencontrol.app': 'demo123',
+  };
+  static final StreamController<DemoUser?> _authController =
+      StreamController<DemoUser?>.broadcast();
+
+  Future<DemoUser> register(email, password) async {
+    final e = email.toString().trim();
+    if (_accounts.containsKey(e)) {
+      throw Exception('] Email is already registered.');
+    }
+    _accounts[e] = password.toString();
+    _currentUser = DemoUser(email: e);
+    _authController.add(_currentUser);
+    return _currentUser!;
   }
-  Future<UserCredential> login(email, password) {
-    return FirebaseAuth.instance.signInWithEmailAndPassword(email: email,
-        password: password);
+
+  Future<DemoUser> login(email, password) async {
+    final e = email.toString().trim();
+    if (_accounts[e] != password.toString()) {
+      throw Exception('] Invalid email or password. Try demo@kitchencontrol.app / demo123');
+    }
+    _currentUser = DemoUser(email: e);
+    _authController.add(_currentUser);
+    return _currentUser!;
   }
-  Stream<User?> getAuthUser() {
-    return FirebaseAuth.instance.authStateChanges();
+
+  Stream<DemoUser?> getAuthUser() async* {
+    yield _currentUser;
+    yield* _authController.stream;
   }
-  logOut() {
-    return FirebaseAuth.instance.signOut();
+
+  Future<void> logOut() async {
+    _currentUser = null;
+    _authController.add(null);
   }
-  User? getCurrentUser() {
-    return FirebaseAuth.instance.currentUser;
+
+  DemoUser? getCurrentUser() {
+    return _currentUser;
   }
-  Future<void> forgotPassword(email) {
-    return FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+
+  Future<void> forgotPassword(email) async {
+    return;
   }
 }

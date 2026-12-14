@@ -1,7 +1,4 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:kitchen_control/services/firestore_service.dart';
 import 'package:kitchen_control/widgets/closing/closing_add_edit.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
@@ -133,8 +130,8 @@ class _EditItemScreenState extends State<EditItemScreen> {
                     style: ElevatedButton.styleFrom(
                         shape: StadiumBorder(),
                         minimumSize: Size(180, 50),
-                        primary: Color(0XFF9FE2BF),
-                        onPrimary: Colors.black),
+                        backgroundColor: Color(0XFF9FE2BF),
+                        foregroundColor: Colors.black),
                     onPressed: () {
                       screenChange = saveForm(selectedItem);
                       if (screenChange!) {

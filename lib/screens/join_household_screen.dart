@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/household.dart';
 import 'package:kitchen_control/screens/account_screen.dart';
@@ -153,8 +152,8 @@ class _JoinHouseholdScreenState extends State<JoinHouseholdScreen> {
                           style: ElevatedButton.styleFrom(
                               shape: StadiumBorder(),
                               minimumSize: Size(180, 50),
-                              primary: Color(0XFF9FE2BF),
-                              onPrimary: Colors.black
+                              backgroundColor: Color(0XFF9FE2BF),
+                              foregroundColor: Colors.black
                           ),
                           onPressed: () => join(snapshot.data),
                           child: Text("Enter", style:

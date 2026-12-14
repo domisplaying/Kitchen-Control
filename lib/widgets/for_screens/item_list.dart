@@ -63,8 +63,8 @@ class _ItemListState extends State<ItemList> {
                 style: ElevatedButton.styleFrom(
                     shape: StadiumBorder(),
                     minimumSize: Size(180, 50),
-                    primary: Colors.white,
-                    onPrimary: Color(0XFF898989)
+                    backgroundColor: Colors.white,
+                    foregroundColor: Color(0XFF898989)
                 ),
                 onPressed: () =>
                     Navigator.of(context).pushReplacementNamed(
@@ -95,8 +95,9 @@ class _ItemListState extends State<ItemList> {
                   elevation: 6,
                   margin: EdgeInsets.all(10),
                   child: ListTile(
-                    leading: Image.network(selectedCategory.imageUrl[i],
-                      height: 40),
+                    leading: selectedCategory.imageUrl[i].toString().startsWith('http')
+                        ? Image.network(selectedCategory.imageUrl[i], height: 40)
+                        : Image.asset(selectedCategory.imageUrl[i], height: 40),
                     title: Text(selectedCategory.itemNames[i] + " : " +
                         selectedCategory.itemQuantities[i].toString(),
                       style: TextStyle(fontSize: 18),),

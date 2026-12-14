@@ -1,5 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/screens/account_screen.dart';
 import 'package:kitchen_control/screens/add_category_screen.dart';
@@ -36,109 +34,73 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   String selectedTheme = "Orange";
   SharedPreferences? prefs;
-
   MaterialColor themeColor = Colors.orange;
-
   AuthService authService = AuthService();
 
   @override
   void initState() {
-// TODO: implement initState
     super.initState();
     loadSharedPref();
   }
+
   void loadSharedPref() async {
     prefs = await SharedPreferences.getInstance();
-    if (prefs!.containsKey('selectedTheme'))
+    if (prefs!.containsKey('selectedTheme')) {
       setTheme(prefs!.getString('selectedTheme'));
+    }
   }
 
   void setTheme(themeChosen) {
-    print(themeChosen);
     selectedTheme = themeChosen;
-    prefs!.setString('selectedTheme', selectedTheme);
+    prefs?.setString('selectedTheme', selectedTheme);
 
     setState(() {
-      if (selectedTheme == "Orange")
+      if (selectedTheme == "Orange") {
         themeColor = Colors.orange;
-      else if (selectedTheme == "Purple")
+      } else if (selectedTheme == "Purple") {
         themeColor = Colors.purple;
-      else if (selectedTheme == "Pink")
+      } else if (selectedTheme == "Pink") {
         themeColor = Colors.pink;
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: Firebase.initializeApp(),
-      builder: (ctx, snapshot) => snapshot.connectionState ==
-          ConnectionState.waiting ?
-          Center(child: CircularProgressIndicator()) :
-          StreamBuilder<User?>(
-        stream: null,
-        builder: (context, snapshot) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            theme: ThemeData(
-              primarySwatch: themeColor,
-              scaffoldBackgroundColor: Color(0xFF9FE2BF)),
-            home: snapshot.connectionState == ConnectionState.waiting ?
-            Center(child: CircularProgressIndicator()) :
-                snapshot.hasData ? LayoutScreen() : MainScreen(),
-            routes: {
-              LoginScreen.routeName: (_) {
-                return LoginScreen();
-              },
-              SignupScreen.routeName: (_) {
-                return SignupScreen();
-              },
-              LayoutScreen.routeName: (_) {
-                return LayoutScreen();
-              },
-              AddCategoryScreen.routeName: (_) {
-                return AddCategoryScreen();
-              },
-              EditCategoryScreen.routeName: (_) {
-                return EditCategoryScreen();
-              },
-              ItemScreen.routeName: (_) {
-                return ItemScreen();
-              },
-              AddItemScreen.routeName: (_) {
-                return AddItemScreen();
-              },
-              EditItemScreen.routeName: (_) {
-                return EditItemScreen();
-              },
-              AccountScreen.routeName: (_) {
-                return AccountScreen();
-              },
-              GeneralSettingsScreen.routeName: (_) {
-                return GeneralSettingsScreen(setTheme);
-              },
-              SetTimerScreen.routeName: (_) {
-                return SetTimerScreen();
-              },
-              RecipeScreen.routeName: (_) {
-                return RecipeScreen();
-              },
-              ForgetPasswordScreen.routeName: (_) {
-                return ForgetPasswordScreen();
-              },
-              CreateHouseholdScreen.routeName: (_) {
-                return CreateHouseholdScreen();
-              },
-              JoinHouseholdScreen.routeName: (_) {
-                return JoinHouseholdScreen();
-              },
-              EditHouseholdScreen.routeName: (_) {
-                return EditHouseholdScreen();
-              }
-            },
-          );
-        }
-      ),
+    return StreamBuilder<DemoUser?>(
+      stream: authService.getAuthUser(),
+      builder: (context, snapshot) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            primarySwatch: themeColor,
+            scaffoldBackgroundColor: Color(0xFF9FE2BF),
+          ),
+          home: snapshot.connectionState == ConnectionState.waiting
+              ? Center(child: CircularProgressIndicator())
+              : snapshot.hasData
+                  ? LayoutScreen()
+                  : MainScreen(),
+          routes: {
+            LoginScreen.routeName: (_) => LoginScreen(),
+            SignupScreen.routeName: (_) => SignupScreen(),
+            LayoutScreen.routeName: (_) => LayoutScreen(),
+            AddCategoryScreen.routeName: (_) => AddCategoryScreen(),
+            EditCategoryScreen.routeName: (_) => EditCategoryScreen(),
+            ItemScreen.routeName: (_) => ItemScreen(),
+            AddItemScreen.routeName: (_) => AddItemScreen(),
+            EditItemScreen.routeName: (_) => EditItemScreen(),
+            AccountScreen.routeName: (_) => AccountScreen(),
+            GeneralSettingsScreen.routeName: (_) => GeneralSettingsScreen(setTheme),
+            SetTimerScreen.routeName: (_) => SetTimerScreen(),
+            RecipeScreen.routeName: (_) => RecipeScreen(),
+            ForgetPasswordScreen.routeName: (_) => ForgetPasswordScreen(),
+            CreateHouseholdScreen.routeName: (_) => CreateHouseholdScreen(),
+            JoinHouseholdScreen.routeName: (_) => JoinHouseholdScreen(),
+            EditHouseholdScreen.routeName: (_) => EditHouseholdScreen(),
+          },
+        );
+      },
     );
   }
 }
@@ -149,59 +111,65 @@ class MainScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          spacing_widget_100(),
-          Center(
-            child: Text(
-              "Kitchen Control",
-              style: TextStyle(fontSize: 40, color: Color(0xFFCD7F32)),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            spacing_widget_100(),
+            Center(
+              child: Text(
+                "Kitchen Control",
+                style: TextStyle(fontSize: 40, color: Color(0xFFCD7F32)),
+              ),
             ),
-          ),
-          spacing_widget_50(),
-          spacing_widget_10(),
-          Center(
-            child: Image.asset('images/kitchen_control_logo.PNG'),
-          ),
-          spacing_widget_20(),
-          Align(
+            spacing_widget_50(),
+            spacing_widget_10(),
+            Center(
+              child: Image.asset('images/kitchen_control_logo.PNG'),
+            ),
+            spacing_widget_20(),
+            Align(
               alignment: Alignment.centerRight,
               child: ButtonTheme(
                 height: 200,
                 minWidth: 100,
                 child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                        minimumSize: Size(200, 60),
-                        primary: Color(0xFFCD7F32),
-                        onPrimary: Colors.black),
-                    onPressed: () => Navigator.of(context)
-                        .pushReplacementNamed(LoginScreen.routeName),
-                    child: Text(
-                      "Log in",
-                      style: TextStyle(fontSize: 25),
-                    )),
-              )),
-          spacing_widget_20(),
-          Align(
-            alignment: Alignment.centerRight,
-            child: ButtonTheme(
-              height: 200,
-              minWidth: 100,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
+                  style: ElevatedButton.styleFrom(
                     minimumSize: Size(200, 60),
-                    primary: Color(0xFFCD7F32),
-                    onPrimary: Colors.black),
-                onPressed: () => Navigator.of(context)
-                    .pushReplacementNamed(SignupScreen.routeName),
-                child: Text(
-                  "Sign up",
-                  style: TextStyle(fontSize: 25),
+                    backgroundColor: Color(0xFFCD7F32),
+                    foregroundColor: Colors.black,
+                  ),
+                  onPressed: () => Navigator.of(context)
+                      .pushReplacementNamed(LoginScreen.routeName),
+                  child: Text(
+                    "Log in",
+                    style: TextStyle(fontSize: 25),
+                  ),
                 ),
               ),
             ),
-          )
-        ],
+            spacing_widget_20(),
+            Align(
+              alignment: Alignment.centerRight,
+              child: ButtonTheme(
+                height: 200,
+                minWidth: 100,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size(200, 60),
+                    backgroundColor: Color(0xFFCD7F32),
+                    foregroundColor: Colors.black,
+                  ),
+                  onPressed: () => Navigator.of(context)
+                      .pushReplacementNamed(SignupScreen.routeName),
+                  child: Text(
+                    "Sign up",
+                    style: TextStyle(fontSize: 25),
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

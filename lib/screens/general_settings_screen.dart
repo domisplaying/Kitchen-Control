@@ -36,7 +36,7 @@ class GeneralSettingsScreen extends StatelessWidget {
                 onPressed: () {setTheme("Orange");},
                 child: Text("Orange"),
                 style: ElevatedButton.styleFrom(
-                  primary: Colors.orange,
+                  backgroundColor: Colors.orange,
                   shape: CircleBorder(),
                   minimumSize: Size(50, 50)
                 ),
@@ -45,7 +45,7 @@ class GeneralSettingsScreen extends StatelessWidget {
                 onPressed: () {setTheme("Purple");},
                 child: Text("Purple"),
                 style: ElevatedButton.styleFrom(
-                  primary: Colors.purple,
+                  backgroundColor: Colors.purple,
                   shape: CircleBorder(),
                     minimumSize: Size(50, 50)
                 ),
@@ -54,7 +54,7 @@ class GeneralSettingsScreen extends StatelessWidget {
                 onPressed: () {setTheme("Pink");},
                 child: Text("Pink"),
                 style: ElevatedButton.styleFrom(
-                  primary: Colors.pink,
+                  backgroundColor: Colors.pink,
                   shape: CircleBorder(),
                   minimumSize: Size(50, 50)
                 ),

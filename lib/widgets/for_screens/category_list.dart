@@ -58,8 +58,8 @@ class _CategoryListState extends State<CategoryList> {
                         style: ElevatedButton.styleFrom(
                             shape: StadiumBorder(),
                             minimumSize: Size(180, 50),
-                            primary: Colors.white,
-                            onPrimary: Color(0XFF898989)
+                            backgroundColor: Colors.white,
+                            foregroundColor: Color(0XFF898989)
                         ),
                         onPressed: () => Navigator.of(context).pushReplacementNamed(AddCategoryScreen.routeName),
                         icon: Icon(
@@ -151,8 +151,8 @@ class _CategoryListState extends State<CategoryList> {
                           style: ElevatedButton.styleFrom(
                               shape: StadiumBorder(),
                               minimumSize: Size(180, 50),
-                              primary: Colors.white,
-                              onPrimary: Color(0XFF898989)
+                              backgroundColor: Colors.white,
+                              foregroundColor: Color(0XFF898989)
                           ),
                           onPressed: () => Navigator.of(context).pushReplacementNamed(CreateHouseholdScreen.routeName),
                           icon: Icon(

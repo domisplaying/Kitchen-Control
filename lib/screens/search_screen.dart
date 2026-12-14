@@ -1,43 +1,35 @@
-import 'dart:convert';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:kitchen_control/models/recipes.dart';
-
 import 'package:kitchen_control/screens/recipe_screen.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_10.dart';
 import 'package:kitchen_control/widgets/spacing/spacing_widget_20.dart';
-import 'package:http/http.dart' as http;
 
 class SearchScreen extends StatefulWidget {
-
   @override
   State<SearchScreen> createState() => _SearchScreenState();
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  List<Recipes> list = <Recipes>[];
-  final url = "https://api.edamam.com/search?q=chicken&app_id=3dd55b55&app_key=d7c17896c4f796423f27de584b831c95&from=0&to=10&calories=591-722&health=alcohol-free";
-  getApiData()async{
-    var response =  await http.get(Uri.parse(url));
-    Map json = jsonDecode(response.body);
-    json['hits'].forEach((e){
-      Recipes recipes = Recipes(
-        url: e['recipe']['uri'],
-        image: e['recipe']['image'],
-        label: e['recipe']['label'],
-        ingredientLines: e['recipe']['ingredientLines']
-      );
-      setState(() {
-        list.add(recipes);
-      });
-    });
-  }
-  @override
-  void initState() {
-    super.initState();
-    getApiData();
-  }
+  final List<Recipes> list = [
+    Recipes(
+      url: 'https://www.bbcgoodfood.com/recipes/classic-omelette',
+      image: 'images/kitchen_control_logo.PNG',
+      label: 'Fluffy Cheddar Omelette',
+      ingredientLines: ['3 Free-Range Eggs', '30g Cheddar Cheese', '1 tbsp Butter', 'Salt & Black Pepper'],
+    ),
+    Recipes(
+      url: 'https://www.bbcgoodfood.com/recipes/spinach-tomato-pasta',
+      image: 'images/painting_logo.PNG',
+      label: 'Spinach & Cherry Tomato Bowl',
+      ingredientLines: ['2 cups Baby Spinach', '1 cup Cherry Tomatoes', '1 tbsp Olive Oil', 'Garlic & Herbs'],
+    ),
+    Recipes(
+      url: 'https://www.bbcgoodfood.com/recipes/iced-latte',
+      image: 'images/kitchen_control_logo.PNG',
+      label: 'Iced Cold Brew Latte',
+      ingredientLines: ['150ml Cold Brew Coffee', '120ml Fresh Milk', 'Ice Cubes'],
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -48,10 +40,9 @@ class _SearchScreenState extends State<SearchScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             spacing_widget_20(),
-            spacing_widget_20(),
             ListView.builder(
               physics: ScrollPhysics(),
-              primary: true,
+              primary: false,
               shrinkWrap: true,
               itemCount: list.length,
               itemBuilder: (context, i) {
@@ -59,23 +50,34 @@ class _SearchScreenState extends State<SearchScreen> {
                   margin: EdgeInsets.only(top: 20),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.black),
-                    color: Color(0xFF8FC1FF)),
+                    color: Color(0xFF8FC1FF),
+                  ),
                   child: Column(
                     children: [
                       spacing_widget_10(),
-                      Center(child: Text(list[i].label.toString(), style: TextStyle(fontSize: 20),),),
+                      Center(
+                        child: Text(
+                          list[i].label.toString(),
+                          style: TextStyle(fontSize: 20),
+                        ),
+                      ),
                       spacing_widget_10(),
                       InkWell(
-                        child: Image.network(list[i].image.toString(), height: 250,),
-                        onTap: () => Navigator.pushNamed(context, RecipeScreen.routeName,
-                                 arguments: list[i]),
+                        child: list[i].image.toString().startsWith('http')
+                            ? Image.network(list[i].image.toString(), height: 140)
+                            : Image.asset(list[i].image.toString(), height: 140),
+                        onTap: () => Navigator.pushNamed(
+                          context,
+                          RecipeScreen.routeName,
+                          arguments: list[i],
+                        ),
                       ),
                       spacing_widget_20(),
                     ],
                   ),
                 );
-              }
-            )
+              },
+            ),
           ],
         ),
       ),

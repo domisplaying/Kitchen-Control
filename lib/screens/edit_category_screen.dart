@@ -80,8 +80,8 @@ class EditCategoryScreen extends StatelessWidget {
                     style: ElevatedButton.styleFrom(
                         shape: StadiumBorder(),
                         minimumSize: Size(180, 50),
-                        primary: Color(0XFF9FE2BF),
-                        onPrimary: Colors.black
+                        backgroundColor: Color(0XFF9FE2BF),
+                        foregroundColor: Colors.black
                     ),
                     onPressed: () {
                       screenChange = saveForm(selectedCategory.id);

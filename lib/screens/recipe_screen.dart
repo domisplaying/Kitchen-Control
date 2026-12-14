@@ -22,10 +22,9 @@ class RecipeScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Center(
-                child: Image.network(
-                  selectedRecipe.image.toString(),
-                  height: 200,
-                ),
+                child: selectedRecipe.image.toString().startsWith('http')
+                    ? Image.network(selectedRecipe.image.toString(), height: 180)
+                    : Image.asset(selectedRecipe.image.toString(), height: 180),
               ),
               spacing_widget_20(),
               Align(

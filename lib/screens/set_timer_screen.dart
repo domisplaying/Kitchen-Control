@@ -168,8 +168,8 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                       style: ElevatedButton.styleFrom(
                         shape: StadiumBorder(),
                         minimumSize: Size(120, 40),
-                        primary: Color(0xFFCD7F32),
-                        onPrimary: Colors.black,
+                        backgroundColor: Color(0xFFCD7F32),
+                        foregroundColor: Colors.black,
                       ),
                       onPressed: () {
                         startTimer();
@@ -203,8 +203,8 @@ class _SetTimerScreenState extends State<SetTimerScreen> {
                             style: ElevatedButton.styleFrom(
                               shape: StadiumBorder(),
                               minimumSize: Size(120, 40),
-                              primary: Color(0xFFCD7F32),
-                              onPrimary: Colors.black,
+                              backgroundColor: Color(0xFFCD7F32),
+                              foregroundColor: Colors.black,
                             ),
                             onPressed: () {
                               resetTimer();
