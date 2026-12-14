@@ -2,6 +2,8 @@
 
 A cross-platform **Flutter** refrigerator inventory, household sharing, countdown timer, and recipe discovery application built with Dart and Material Design.
 
+**Live Demo:** [https://kitchen-control-lqyr.onrender.com/](https://kitchen-control-lqyr.onrender.com/)
+
 > **Flutter Web Demo Mode:** Updated to compile cleanly to **Flutter Web** (`web_demo/`) using Flutter 3 / Dart 3 with an embedded in-memory demo store (`AuthService` & `FirestoreService`) pre-seeded with a sample household, refrigerator categories (`Dairy & Eggs`, `Fresh Produce`, `Beverages`), items, and recipes so anyone can launch and test it immediately in a browser.
 
 ## Context
